@@ -35,12 +35,12 @@ A launcher (Windows, macOS Apple Silicon, Linux x86_64) that runs your own copie
 
 | Generation | Games | Emulator | See each other | Trade | Real 1v1 battle | Join a friend |
 |---|---|---|:-:|:-:|:-:|:-:|
-| 1 and 2 (Game Boy) | Red, Blue, Yellow, Gold, Silver, Crystal | mGBA | yes | yes | yes | experimental |
-| 3 (GBA) | Ruby, Sapphire, Emerald, FireRed, LeafGreen | mGBA | yes | yes | yes | yes |
-| 4 (DS) | Diamond, Pearl, Platinum, HeartGold, SoulSilver | melonDS | yes | yes | yes | yes |
-| 5 (DS) | Black, White, Black 2, White 2 | melonDS | yes | yes | yes | yes |
-| 6 (3DS) | X, Y, Omega Ruby, Alpha Sapphire | Azahar | yes | yes | yes | yes |
-| 7 (3DS) | Sun, Moon, Ultra Sun, Ultra Moon | Azahar | yes, with the real 3D model of your friend | yes | yes | yes |
+| 1 and 2 (Game Boy) | Red, Blue, Yellow, Gold, Silver, Crystal | Coop Link GBA | yes | yes | yes | experimental |
+| 3 (GBA) | Ruby, Sapphire, Emerald, FireRed, LeafGreen | Coop Link GBA | yes | yes | yes | yes |
+| 4 (DS) | Diamond, Pearl, Platinum, HeartGold, SoulSilver | Coop Link DS | yes | yes | yes | yes |
+| 5 (DS) | Black, White, Black 2, White 2 | Coop Link DS | yes | yes | yes | yes |
+| 6 (3DS) | X, Y, Omega Ruby, Alpha Sapphire | Coop Link 3DS | yes | yes | yes | yes |
+| 7 (3DS) | Sun, Moon, Ultra Sun, Ultra Moon | Coop Link 3DS | yes, with the real 3D model of your friend | yes | yes | yes |
 
 Notes:
 
@@ -92,10 +92,11 @@ Open an issue with your system, the launcher version, the game, and what happene
 
 Coop Link stands on the shoulders of three open source emulators, modified for multiplayer:
 
-- [melonDS](https://github.com/melonDS-emu/melonDS) (Nintendo DS), GPL v3, with the Project PM fork as a base.
-- [mGBA](https://github.com/mgba-emu/mgba) (Game Boy and Game Boy Advance), MPL 2.0.
-- [Azahar](https://github.com/azahar-emu/azahar) (Nintendo 3DS), GPL v2, a fork of the Citra lineage.
+- [Coop Link DS](https://github.com/coaxel2/coop-link-ds) (Nintendo DS): our fork of [melonDS](https://github.com/melonDS-emu/melonDS), GPL v3, with the Project PM fork as a base.
+- [Coop Link GBA](https://github.com/coaxel2/coop-link-gba) (Game Boy and Game Boy Advance): our fork of [mGBA](https://github.com/mgba-emu/mgba), MPL 2.0.
+- [Coop Link 3DS](https://github.com/coaxel2/coop-link-3ds) (Nintendo 3DS): our fork of [Azahar](https://github.com/azahar-emu/azahar), GPL v2 or later, a fork of the Citra lineage.
+- [Coop Link Roulette](https://github.com/coaxel2/coop-link-roulette): our fork of the [Universal Pokemon Randomizer ZX](https://github.com/Ajarmar/universal-pokemon-randomizer-zx), GPL v3.
 
-The modified sources of these emulators are attached to each Windows release (`sources-mods-...zip`, `melonds-coop-...zip`) and the license texts are in the `licenses` folder of every package. Thanks to the authors of these projects, and to the community of ROM hacking and decompilation projects (pret and others) whose documentation made the memory maps possible. The randomizer is driven through the Universal Pokemon Randomizer ZX.
+The source of each fork is public in its repository, and the modified sources are also attached to each Windows release (`sources-mods-...zip`, `melonds-coop-...zip`) and the license texts are in the `licenses` folder of every package. Thanks to the authors of these projects, and to the community of ROM hacking and decompilation projects (pret and others) whose documentation made the memory maps possible.
 
 This repository only holds the downloads, this page and the build workflow for macOS and Linux. Fan project, no commercial use, no affiliation.
