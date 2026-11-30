@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/logo.png" width="128" alt="Logo de Coop Link"></p>
+<p align="center"><img src="docs/logo.png" width="128" alt="Logo de Coop Link"></p>
 
 <h1 align="center">Coop Link</h1>
 
@@ -6,11 +6,11 @@
 
 **Joue aux Pokémon classiques avec tes amis : on se voit sur la carte, on échange, on se combat en vrai 1 contre 1 en ligne et on rejoint un ami, sur 28 jeux de la Game Boy à la 3DS.**
 
-[English](README.md) | Français
+[English](README.md) | Français | [Site web](https://coaxel2.github.io/coop-link-releases)
 
-![Deux joueurs se voient sur la carte, ouvrent le menu entre joueurs et lancent un vrai combat en ligne](assets/demo.gif)
+<p align="center"><img src="docs/demo.gif" width="656" alt="Deux joueurs dans Pokémon Cristal, chacun sur son ordinateur : ils se voient sur la carte, échangent, puis jouent le même combat et ont chacun le résultat"></p>
 
-*Deux joueurs dans Pokémon Émeraude, chacun sur son propre jeu : ils se voient (noms au-dessus de la tête), le menu A propose Échanger, Combattre, Saluer, puis un vrai combat 1 contre 1 démarre. Capturé hors écran dans le labo de test.*
+<p align="center"><i>Deux joueurs dans Pokémon Cristal, chacun dans sa partie : à gauche ALPHA, à droite BETA. Ils se voient, échangent, jouent le même combat et ont chacun le résultat.</i></p>
 
 [![Windows](https://img.shields.io/badge/Télécharger-Windows-0078D6?logo=windows&logoColor=white&style=for-the-badge)](https://github.com/coaxel2/coop-link-releases/releases/latest)
 [![macOS](https://img.shields.io/badge/Télécharger-macOS-000000?logo=apple&logoColor=white&style=for-the-badge)](https://github.com/coaxel2/coop-link-releases/releases?q=mac-&expanded=true)
@@ -21,15 +21,58 @@
 
 ## Ce que c'est
 
-Un lanceur (Windows, macOS Apple Silicon, Linux x86_64) qui fait tourner tes propres copies des Pokémon classiques dans des émulateurs modifiés et relie jusqu'à 8 joueurs dans un même salon. Chacun joue sa propre sauvegarde et sa propre histoire ; les mods placent les autres joueurs dans ton monde et ajoutent les fonctions multijoueur qui manquent.
+Un lanceur (Windows, macOS Apple Silicon, Linux x86_64) qui fait tourner tes propres copies des Pokémon classiques dans des émulateurs modifiés et relie jusqu'à 8 joueurs dans un même salon. Chacun joue sa propre sauvegarde et sa propre histoire ; les mods placent les autres joueurs dans ton monde et ajoutent les fonctions multijoueur qui manquent. Tout se passe sur place, devant ton ami : pas de Salle Union, pas de Club Câble.
 
-- **Se voir** : les amis apparaissent sur ta carte avec leur nom, leur marche et (dans la plupart des jeux) leur apparence.
-- **Échanger** : face à un ami, A puis **Échanger**. Le Pokémon change de main sur place, évolutions par échange comprises.
-- **Combattre** : face à un ami, A puis **Combattre**. Un vrai 1 contre 1, chacun choisit ses attaques et ses remplaçants, rien n'en reste après (pas d'expérience, pas d'argent perdu, l'équipe revient comme avant).
-- **Rejoindre** : L et R maintenus, choisis un ami, et tu arrives à côté de lui (seulement dans un lieu déjà visité).
-- **Personnaliser** : randomiseur et « code de partie » pour que l'ami ait le même jeu, rééquilibrage, patchs, introduction passée, sauvegardes séparées avec copies automatiques, infos de combat (efficacité et dégâts estimés sur DS), mises à jour automatiques.
-- **Amis** : crée un compte dans le lanceur, ajoute tes amis par leur pseudo et vois qui est en ligne, depuis quand, et à quoi il joue.
-- **Mods ajoutables en cours de partie** : Nuzlocke / Soul Link à deux, niveau plafond, roulette, blackjack.
+## Se voir
+
+Tes amis marchent sur ta carte, avec leur nom au-dessus de la tête et leurs vrais mouvements. Quand un ami est ailleurs, un coin de l'écran te le signale. Sur Soleil, Lune, Ultra-Soleil et Ultra-Lune, ton ami apparaît avec son vrai personnage en 3D.
+
+<p align="center"><img src="docs/img/see-3ds.png" width="640" alt="Pokémon X : l'autre joueur, nommé J1, à côté du héros en ville"></p>
+<p align="center"><img src="docs/img/see-ds.png" width="384" alt="Pokémon Noire 2 : l'autre joueur dans la chambre du héros"> <img src="docs/img/see-gameboy.png" width="440" alt="Rouge, Jaune et Or : BETA à côté du joueur"></p>
+<p align="center"><i>Pokémon X (Coop Link 3DS), Noire 2 (Coop Link DS), Rouge, Jaune et Or (Coop Link GBA)</i></p>
+
+## Échanger
+
+Face à un ami, **A** puis **Échanger**. Ton ami reçoit la demande, chacun choisit un Pokémon, vous confirmez et il change de main. Les évolutions par échange se font sur Game Boy Advance, sur DS et sur la génération de Soleil et Lune. On échange entre jeux de la même génération, comme avec le vrai câble.
+
+<p align="center"><img src="docs/img/trade-gameboy.png" width="656" alt="Pokémon Cristal : d'un côté ALPHA veut faire un échange avec toi, de l'autre tu donnes PIKA N.60 et tu reçois PIKA N.22"></p>
+<p align="center"><img src="docs/img/trade-ds.png" width="384" alt="Pokémon Noire 2 : tu donnes RATTATA et tu reçois ROUCOOL"></p>
+
+## De vrais combats 1 contre 1
+
+Face à un ami, **A** puis **Combattre**. Les deux jeux jouent le même combat, chacun choisit ses attaques et ses remplaçants, et les deux écrans donnent le même gagnant. Rien n'en reste après : pas d'expérience, ton équipe, ton argent et tes objets reviennent comme avant, pas de retour au Centre Pokémon. **FUITE** abandonne le combat sur DS et 3DS. Sur les 28 jeux.
+
+<p align="center"><img src="docs/img/battle-ds.png" width="700" alt="Pokémon Noire 2 sur la DS des deux joueurs : le même combat commence de chaque côté"></p>
+<p align="center"><img src="docs/img/battle-gba.png" width="488" alt="Pokémon Émeraude : chaque joueur envoie PIKA dans le même combat"> <img src="docs/img/battle-end.png" width="328" alt="Pokémon Cristal après le combat : gagné contre BETA d'un côté, perdu contre ALPHA de l'autre"></p>
+<p align="center"><img src="docs/img/battle-3ds.png" width="400" alt="Pokémon Saphir Alpha : PIKA face à Tortank, le bouton Attaque sur l'écran tactile"></p>
+
+## Rejoindre un ami, saluer, changer d'allure
+
+Maintiens **L** et **R** : le panneau co-op s'ouvre par-dessus le jeu. **Rejoindre** t'emmène à côté d'un ami, même dans une autre ville, du moment que tu y es déjà allé (encore expérimental sur les jeux Game Boy). **Saluer** affiche une bulle au-dessus de ta tête, et sur les jeux Game Boy Advance, Noire 2 et Blanche 2, **Sexe** et **Tenue** changent l'allure de ton héros.
+
+<p align="center"><img src="docs/img/join.gif" width="360" alt="Pokémon Cristal : BETA est ailleurs, le panneau co-op propose de rejoindre BETA, et le joueur arrive à côté de lui"> <img src="docs/img/panel-gba.png" width="434" alt="Le panneau co-op dans Pokémon Émeraude : sexe, tenue, rejoindre, saluer"></p>
+
+## Et aussi
+
+- **Les nouvelles des autres** : un bandeau te prévient quand un ami attrape un Pokémon (chromatiques compris), quand l'un évolue ou éclôt, et quand il gagne un badge.
+- **Mods ajoutables en cours de partie** : Nuzlocke à plusieurs (Soul Link), niveau plafond, roulette, blackjack.
+- **La même partie randomisée** : randomise ou rééquilibre une partie, puis envoie le code de partie à ton ami pour qu'il ait exactement le même jeu.
+- **Des combats qui tiennent** : si la connexion au relais tombe pendant un combat, le jeu se reconnecte et le combat reprend.
+
+## Le lanceur
+
+Ajoute tes jeux une fois. Chaque jeu montre ce qu'il permet à plusieurs, chaque partie a sa sauvegarde avec des copies automatiques, et Héberger et Rejoindre sont toujours à un clic. Randomiseur et code de partie, rééquilibrage, patchs, introduction passée, infos de combat sur DS (efficacité et dégâts estimés), touches, image et son communs aux trois émulateurs, quinze thèmes, mises à jour automatiques, et un compte facultatif pour voir quels amis sont en ligne et à quoi ils jouent.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/launcher-dark.png">
+  <img src="docs/img/launcher-light.png" alt="Le lanceur Coop Link : bibliothèque rangée par génération, Pokémon Émeraude choisi avec ses possibilités à plusieurs et ses parties, Jouer seul, Héberger et Rejoindre">
+</picture>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/new-game-dark.png"><img src="docs/img/new-game-light.png" width="300" alt="Créer une partie randomisée"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/friends-dark.png"><img src="docs/img/friends-light.png" width="280" alt="La fenêtre des amis"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/appearance-dark.png"><img src="docs/img/appearance-light.png" width="300" alt="Les réglages d'apparence"></picture>
+</p>
 
 ## Jeux et fonctions
 
@@ -51,10 +94,9 @@ Remarques :
 
 ### Pokémon Donjon Mystère (début de prise en charge)
 
-Équipe de Secours Rouge et Bleue, Explorateurs du Temps, de l'Ombre et du Ciel, Les Portes de l'Infini et Méga Donjon Mystère : on voit ses amis dans la base, au village et dans les donjons, et tous ceux d'un même donjon ont les mêmes étages. Pas d'échange ni de combat dans ces jeux. Cette partie est en pause : l'ami au village des deux jeux 3DS n'a jamais été vu fonctionner.
+Équipe de Secours Rouge et Bleue, Explorateurs du Temps, de l'Ombre et du Ciel, Les Portes de l'Infini et Méga Donjon Mystère : on voit ses amis dans les donjons, et tous ceux d'un même donjon ont les mêmes étages. Pas d'échange ni de combat dans ces jeux. Cette partie est en pause : l'ami au village des deux jeux 3DS n'a jamais été vu fonctionner.
 
-![Le menu entre joueurs, côté joueur qui demande, à côté de l'écran de l'autre joueur](assets/menu.png)
-![Le combat, joué sur les deux écrans](assets/battle.png)
+<p align="center"><img src="docs/img/pmd-explorers.png" width="560" alt="Explorateurs du Ciel : l'hôte et l'invité au même étage du donjon"> <img src="docs/img/pmd-red.png" width="260" alt="Équipe de Secours Rouge : le Salamèche de l'ami, nommé J1, dans la base"></p>
 
 ## Installer en 3 étapes
 
@@ -90,13 +132,15 @@ Ouvre une issue avec ton système, la version du lanceur, le jeu et ce qui s'est
 
 ## Crédits et licences
 
-Coop Link repose sur trois émulateurs libres, modifiés pour le multijoueur :
+Coop Link repose sur des émulateurs libres, modifiés pour le multijoueur :
 
-- [Coop Link DS](https://github.com/coaxel2/coop-link-ds) (Nintendo DS) : notre fork de [melonDS](https://github.com/melonDS-emu/melonDS), GPL v3, avec le fork Project PM comme base.
+- [Coop Link DS](https://github.com/coaxel2/coop-link-ds) (Nintendo DS) : notre fork de [melonDS](https://github.com/melonDS-emu/melonDS), GPL v3, avec le fork [Project PM](https://github.com/ComicartOlie/melonDS-Project-PM) comme base.
 - [Coop Link GBA](https://github.com/coaxel2/coop-link-gba) (Game Boy et Game Boy Advance) : notre fork de [mGBA](https://github.com/mgba-emu/mgba), MPL 2.0.
 - [Coop Link 3DS](https://github.com/coaxel2/coop-link-3ds) (Nintendo 3DS) : notre fork d'[Azahar](https://github.com/azahar-emu/azahar), GPL v2 ou ultérieure, de la lignée Citra.
 - [Coop Link Roulette](https://github.com/coaxel2/coop-link-roulette) : notre fork de l'[Universal Pokemon Randomizer ZX](https://github.com/Ajarmar/universal-pokemon-randomizer-zx), GPL v3.
 
 Le code de chaque fork est public dans son dépôt, et les sources modifiées sont aussi jointes à chaque version Windows (`sources-mods-...zip`, `melonds-coop-...zip`) et les textes des licences sont dans le dossier `licences` de chaque paquet. Merci aux auteurs de ces projets, et à la communauté du ROM hacking et des projets de décompilation (pret et autres) dont la documentation a rendu possibles les cartes mémoire.
 
-Ce dépôt ne contient que les téléchargements, cette page et le workflow de compilation macOS et Linux. Projet de fans, sans usage commercial, sans affiliation.
+Toutes les captures viennent du labo de test, avec des noms de test (ALPHA, BETA, J0, J1).
+
+Ce dépôt ne contient que les téléchargements, le site (`docs/`) et le workflow de compilation macOS et Linux. Projet de fans, sans usage commercial, sans affiliation.

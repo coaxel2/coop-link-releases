@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/logo.png" width="128" alt="Coop Link logo"></p>
+<p align="center"><img src="docs/logo.png" width="128" alt="Coop Link logo"></p>
 
 <h1 align="center">Coop Link</h1>
 
@@ -6,11 +6,11 @@
 
 **Play the classic Pokemon games together with friends: see each other on the map, trade, fight real 1v1 battles online and join a friend, in 28 games from Game Boy to 3DS.**
 
-English | [Français](README.fr.md)
+English | [Français](README.fr.md) | [Website](https://coaxel2.github.io/coop-link-releases)
 
-![Two players see each other on the map, open the player menu and start a real online battle](assets/demo.gif)
+<p align="center"><img src="docs/demo.gif" width="656" alt="Two players in Pokemon Crystal, each on their own computer: they see each other on the map, trade, then fight the same battle and each get the result"></p>
 
-*Two players in Pokemon Emerald, each on their own game: they see each other (names above their heads), the A menu offers Trade, Battle, Greet, then a real 1v1 battle starts. Captured headless from the test lab.*
+<p align="center"><i>Two players in Pokemon Crystal, each in their own game: left ALPHA, right BETA. They see each other, trade, fight the same battle and each get the result.</i></p>
 
 [![Windows](https://img.shields.io/badge/Download-Windows-0078D6?logo=windows&logoColor=white&style=for-the-badge)](https://github.com/coaxel2/coop-link-releases/releases/latest)
 [![macOS](https://img.shields.io/badge/Download-macOS-000000?logo=apple&logoColor=white&style=for-the-badge)](https://github.com/coaxel2/coop-link-releases/releases?q=mac-&expanded=true)
@@ -21,15 +21,58 @@ English | [Français](README.fr.md)
 
 ## What it is
 
-A launcher (Windows, macOS Apple Silicon, Linux x86_64) that runs your own copies of the classic Pokemon games in modified emulators and connects up to 8 players in one room. Everybody plays their own save and their own story; the mods put the other players in your world and add the missing multiplayer features.
+A launcher (Windows, macOS Apple Silicon, Linux x86_64) that runs your own copies of the classic Pokemon games in modified emulators and connects up to 8 players in one room. Everybody plays their own save and their own story; the mods put the other players in your world and add the missing multiplayer features. Everything happens on the spot, in front of your friend: no Union Room, no Cable Club.
 
-- **See each other**: friends appear on your map with their name, their walking animation and (in most games) their look.
-- **Trade**: face a friend, press A, pick **Trade**. The Pokemon changes hands on the spot, including trade evolutions.
-- **Battle**: face a friend, press A, pick **Battle**. A real 1v1, each player choosing their own moves and switches, nothing kept afterwards (no XP, no money lost, your team comes back as before).
-- **Join**: hold L and R, pick a friend, and you are taken next to them (only to places you have already visited).
-- **Make the game yours**: randomizer and "game code" so your friend gets the same game, rebalancing, patches, intro skip, separate saves with automatic backups, battle info (type effectiveness and estimated damage on DS), automatic updates.
-- **Friends**: create an account in the launcher, add friends by their name and see who is online, since when, and what they are playing.
-- **Mods you can add to a running game**: two-player Nuzlocke / Soul Link, level cap, roulette, blackjack.
+## See each other
+
+Your friends walk on your map with their name above their head and their real movement. When a friend is elsewhere, a corner of the screen tells you so. On Sun, Moon, Ultra Sun and Ultra Moon, your friend shows up with their own 3D character.
+
+<p align="center"><img src="docs/img/see-3ds.png" width="640" alt="Pokemon X: the other player, labelled J1, next to the hero in town"></p>
+<p align="center"><img src="docs/img/see-ds.png" width="384" alt="Pokemon Black 2: the other player in the hero's bedroom"> <img src="docs/img/see-gameboy.png" width="440" alt="Red, Yellow and Gold: BETA next to the player"></p>
+<p align="center"><i>Pokemon X (Coop Link 3DS), Black 2 (Coop Link DS), Red, Yellow and Gold (Coop Link GBA)</i></p>
+
+## Trade
+
+Face a friend, press **A**, pick **Trade**. Your friend gets the request, each of you picks a Pokemon, you both confirm and it changes hands. Trade evolutions happen on Game Boy Advance, DS and the Sun and Moon generation. Trades stay within one generation, as with the real cable.
+
+<p align="center"><img src="docs/img/trade-gameboy.png" width="656" alt="Pokemon Crystal: ALPHA wants to trade with you on one side, you give PIKA level 60 and receive PIKA level 22 on the other"></p>
+<p align="center"><img src="docs/img/trade-ds.png" width="384" alt="Pokemon Black 2: you give RATTATA and receive ROUCOOL"></p>
+
+## Real 1v1 battles
+
+Face a friend, press **A**, pick **Battle**. Both games play the same battle, each player chooses their own moves and switches, and both screens show the same winner. Nothing is kept afterwards: no experience, your team, money and items come back as before, no trip to the Pokemon Center. **Run** gives up the battle on DS and 3DS. On all 28 games.
+
+<p align="center"><img src="docs/img/battle-ds.png" width="700" alt="Pokemon Black 2 on both players' DS: the same battle starts on each side"></p>
+<p align="center"><img src="docs/img/battle-gba.png" width="488" alt="Pokemon Emerald: each player sends out PIKA in the same battle"> <img src="docs/img/battle-end.png" width="328" alt="Pokemon Crystal after the battle: won against BETA on one side, lost against ALPHA on the other"></p>
+<p align="center"><img src="docs/img/battle-3ds.png" width="400" alt="Pokemon Alpha Sapphire: PIKA faces Blastoise, the Fight button on the touch screen"></p>
+
+## Join a friend, greet, change your look
+
+Hold **L** and **R**: the co-op panel opens over the game. **Join** takes you next to a friend, even in another town, as long as you have already been there (still experimental on the Game Boy games). **Greet** shows an emotion bubble, and on the Game Boy Advance games and Black 2 and White 2, **Gender** and **Outfit** change how your hero looks.
+
+<p align="center"><img src="docs/img/join.gif" width="360" alt="Pokemon Crystal: BETA is elsewhere, the co-op panel offers to join BETA, and the player arrives next to him"> <img src="docs/img/panel-gba.png" width="434" alt="The co-op panel in Pokemon Emerald: gender, outfit, join, greet"></p>
+
+## And also
+
+- **News from the others**: a banner tells you when a friend catches a Pokemon (shinies included), when one evolves or hatches, and when they earn a badge.
+- **Mods you can add to a game**: two-player Nuzlocke (Soul Link), level cap, roulette, blackjack.
+- **Same randomized game**: randomize or rebalance a game, then send the game code to your friend for exactly the same game on their side.
+- **Battles that hold on**: if the connection to the relay drops during a battle, the game reconnects and the battle goes on.
+
+## The launcher
+
+Add your games once. Each game shows what it can do with friends, each game you start has its own save with automatic backups, and Host and Join are always one click away. Randomizer and game code, rebalancing, patches, intro skip, battle info on DS (type effectiveness and estimated damage), shared keys, picture and sound for the three emulators, fifteen themes, automatic updates, and an optional account to see which friends are online and what they play.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/launcher-dark.png">
+  <img src="docs/img/launcher-light.png" alt="The Coop Link launcher: library sorted by generation, Pokemon Emerald selected with its co-op features and games, Play alone, Host and Join">
+</picture>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/new-game-dark.png"><img src="docs/img/new-game-light.png" width="300" alt="Creating a randomized game"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/friends-dark.png"><img src="docs/img/friends-light.png" width="280" alt="The friends window"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/appearance-dark.png"><img src="docs/img/appearance-light.png" width="300" alt="The Appearance settings"></picture>
+</p>
 
 ## Games and features
 
@@ -51,10 +94,9 @@ Notes:
 
 ### Pokemon Mystery Dungeon (early support)
 
-Red and Blue Rescue Team, Explorers of Time / Darkness / Sky, Gates to Infinity and Super Mystery Dungeon: you see your friends in the base, the village and the dungeons, and everyone in the same dungeon gets the same floors. No trading or battling in these games. This part is paused for now: the friend in the village of the two 3DS games has never been seen working.
+Red and Blue Rescue Team, Explorers of Time / Darkness / Sky, Gates to Infinity and Super Mystery Dungeon: you see your friends in the dungeons, and everyone in the same dungeon gets the same floors. No trading or battling in these games. This part is paused for now: the friend in the village of the two 3DS games has never been seen working.
 
-![The player menu, seen by the player who asks, next to the other player's screen](assets/menu.png)
-![The battle, played on both screens](assets/battle.png)
+<p align="center"><img src="docs/img/pmd-explorers.png" width="560" alt="Explorers of Sky: host and guest on the same dungeon floor"> <img src="docs/img/pmd-red.png" width="260" alt="Red Rescue Team: the friend's Charmander, labelled J1, in the base"></p>
 
 ## Install in 3 steps
 
@@ -90,13 +132,15 @@ Open an issue with your system, the launcher version, the game, and what happene
 
 ## Credits and licenses
 
-Coop Link stands on the shoulders of three open source emulators, modified for multiplayer:
+Coop Link stands on the shoulders of open source emulators, modified for multiplayer:
 
-- [Coop Link DS](https://github.com/coaxel2/coop-link-ds) (Nintendo DS): our fork of [melonDS](https://github.com/melonDS-emu/melonDS), GPL v3, with the Project PM fork as a base.
+- [Coop Link DS](https://github.com/coaxel2/coop-link-ds) (Nintendo DS): our fork of [melonDS](https://github.com/melonDS-emu/melonDS), GPL v3, with the [Project PM](https://github.com/ComicartOlie/melonDS-Project-PM) fork as a base.
 - [Coop Link GBA](https://github.com/coaxel2/coop-link-gba) (Game Boy and Game Boy Advance): our fork of [mGBA](https://github.com/mgba-emu/mgba), MPL 2.0.
 - [Coop Link 3DS](https://github.com/coaxel2/coop-link-3ds) (Nintendo 3DS): our fork of [Azahar](https://github.com/azahar-emu/azahar), GPL v2 or later, a fork of the Citra lineage.
 - [Coop Link Roulette](https://github.com/coaxel2/coop-link-roulette): our fork of the [Universal Pokemon Randomizer ZX](https://github.com/Ajarmar/universal-pokemon-randomizer-zx), GPL v3.
 
 The source of each fork is public in its repository, and the modified sources are also attached to each Windows release (`sources-mods-...zip`, `melonds-coop-...zip`) and the license texts are in the `licenses` folder of every package. Thanks to the authors of these projects, and to the community of ROM hacking and decompilation projects (pret and others) whose documentation made the memory maps possible.
 
-This repository only holds the downloads, this page and the build workflow for macOS and Linux. Fan project, no commercial use, no affiliation.
+All screenshots come from the test lab, with test names (ALPHA, BETA, J0, J1).
+
+This repository only holds the downloads, the website (`docs/`) and the build workflow for macOS and Linux. Fan project, no commercial use, no affiliation.

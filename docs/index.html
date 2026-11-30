@@ -1,149 +1,664 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coop Link · Play the classic Pokemon games together online</title>
-<meta name="description" content="Coop Link is a free launcher that adds online multiplayer to 28 classic Pokemon games, from Game Boy to 3DS: see each other on the map, trade, real 1v1 battles, join a friend. Windows, macOS, Linux. Bring your own games.">
-<meta property="og:title" content="Coop Link · Play the classic Pokemon games together online">
+<title>Coop Link: the classic Pokemon games, together online</title>
+<meta name="description" content="Coop Link is a free launcher that adds online multiplayer to 28 classic Pokemon games, from Game Boy to 3DS: see each other on the map, trade, fight real 1v1 battles, join a friend. Windows, macOS, Linux. Bring your own games.">
+<meta property="og:title" content="Coop Link: the classic Pokemon games, together online">
 <meta property="og:description" content="See each other on the map, trade and fight real 1v1 battles online in 28 classic games, from Game Boy to 3DS. Free, for Windows, macOS and Linux.">
-<meta property="og:image" content="https://coaxel2.github.io/coop-link-releases/demo.gif">
+<meta property="og:image" content="https://coaxel2.github.io/coop-link-releases/img/og.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Silkscreen&display=swap" rel="stylesheet">
+<script>
+  // Language and theme before the first paint: saved choice, else the browser's.
+  (function () {
+    var d = document.documentElement, lang = null, theme = null;
+    try { lang = localStorage.getItem('cl-lang'); theme = localStorage.getItem('cl-theme'); } catch (e) {}
+    if (lang !== 'fr' && lang !== 'en') lang = /^fr\b/i.test(navigator.language || '') ? 'fr' : 'en';
+    d.lang = lang; d.setAttribute('data-lang', lang);
+    if (theme === 'light' || theme === 'dark') d.setAttribute('data-theme', theme);
+  })();
+</script>
 <style>
   :root {
-    --bg: #0f1013; --panel: #17181d; --card: #1d1f25; --line: #2a2c34;
-    --text: #f2f3f5; --muted: #a2a6b0; --accent: #2f7bff; --accent2: #6a4dff; --ok: #34c759;
+    --shell: #e8e5f1;      /* page: the lilac grey of a Game Boy Advance shell */
+    --surface: #f6f5fa;
+    --ink: #1f1a31;
+    --muted: #5d5776;
+    --line: #cdc8dd;
+    --cable: #3b3552;
+    --navy: #161a2b;       /* the co-op panel drawn by the mods in game */
+    --gold: #e3b341;
+    --gold-ink: #7a5300;
+    --ds: #e5484d; --gba: #8e4ec6; --n3ds: #12a594;
+    --shadow: #1f1a31;
+    --focus: #8e4ec6;
   }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --shell: #17152a; --surface: #201d36; --ink: #eceaf6; --muted: #a7a2c2; --line: #35304f;
+      --cable: #b8b2d6; --gold-ink: #e3b341; --shadow: #07060f; --focus: #c9a4f0;
+    }
+  }
+  :root[data-theme="dark"] {
+    --shell: #17152a; --surface: #201d36; --ink: #eceaf6; --muted: #a7a2c2; --line: #35304f;
+    --cable: #b8b2d6; --gold-ink: #e3b341; --shadow: #07060f; --focus: #c9a4f0;
+  }
+
+  /* Language: both texts are in the page, the other one is hidden. */
+  html[data-lang="fr"] body [lang="en"], html[data-lang="en"] body [lang="fr"] { display: none !important; }
+  /* Launcher screenshots follow the theme. */
+  .on-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .on-dark { display: block; }
+    :root:not([data-theme="light"]) .on-light { display: none; }
+  }
+  :root[data-theme="dark"] .on-dark { display: block; }
+  :root[data-theme="dark"] .on-light { display: none; }
+
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", Inter, Roboto, sans-serif; }
-  a { color: inherit; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-  header.top { position: sticky; top: 0; z-index: 5; backdrop-filter: blur(12px); background: rgba(15,16,19,.72); border-bottom: 1px solid var(--line); }
-  header.top .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
-  header.top img { width: 30px; height: 30px; }
-  header.top b { font-size: 17px; letter-spacing: .2px; }
-  header.top nav { margin-left: auto; display: flex; gap: 20px; font-size: 14px; color: var(--muted); }
-  header.top nav a { text-decoration: none; }
-  header.top nav a:hover { color: var(--text); }
-  .hero { text-align: center; padding: 72px 0 40px; background: radial-gradient(700px 320px at 50% 0%, rgba(47,123,255,.22), transparent 70%); }
-  .hero img.logo { width: 112px; height: 112px; filter: drop-shadow(0 18px 40px rgba(47,123,255,.35)); }
-  .hero h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.08; margin: 22px 0 14px; letter-spacing: -1px; }
-  .hero h1 span { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .hero p.lead { font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); max-width: 680px; margin: 0 auto 30px; }
-  .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 12px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); background: var(--card); transition: transform .15s, background .15s; }
-  .btn:hover { transform: translateY(-1px); background: #252830; }
-  .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; }
-  .btn svg { width: 18px; height: 18px; fill: currentColor; }
-  .note { font-size: 13px; color: var(--muted); margin-top: 14px; }
-  .demo { margin: 44px auto 0; max-width: 780px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.5); background: #000; }
-  .demo img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
-  section { padding: 64px 0; }
-  h2 { font-size: clamp(26px, 3.6vw, 36px); margin: 0 0 10px; letter-spacing: -.5px; }
-  .sub { color: var(--muted); margin: 0 0 32px; max-width: 640px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-  .feat { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
-  .feat h3 { margin: 10px 0 6px; font-size: 17px; }
-  .feat p { margin: 0; color: var(--muted); font-size: 15px; }
-  .feat .ico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: rgba(47,123,255,.16); color: #8fb5ff; font-size: 18px; }
-  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 15px; }
-  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); }
-  th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .5px; }
-  tr:last-child td { border-bottom: none; }
-  td.y { color: var(--ok); font-weight: 600; }
-  .scroll { overflow-x: auto; }
-  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; position: relative; }
-  .step::before { counter-increment: s; content: counter(s); position: absolute; top: 18px; right: 18px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--card); color: var(--muted); font-weight: 700; font-size: 14px; }
-  .step h3 { margin: 0 0 6px; font-size: 17px; }
-  .step p { margin: 0; color: var(--muted); font-size: 15px; }
-  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 28px; }
-  .shots img { width: 100%; border-radius: 12px; border: 1px solid var(--line); image-rendering: pixelated; background: #000; }
-  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
-  summary { cursor: pointer; font-weight: 600; }
-  details p { color: var(--muted); margin: 10px 0 2px; }
-  .legal { background: rgba(255,159,10,.07); border: 1px solid rgba(255,159,10,.25); border-radius: 14px; padding: 18px 20px; color: #e8d3a8; font-size: 14px; }
-  footer { border-top: 1px solid var(--line); padding: 30px 0 50px; color: var(--muted); font-size: 14px; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
-  @media (max-width: 640px) { header.top nav { display: none; } .hero { padding-top: 48px; } }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--shell); color: var(--ink);
+    font: 18px/1.6 "Atkinson Hyperlegible", system-ui, sans-serif;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  /* Pixel art is already scaled x2 or x3: kept sharp when the screen enlarges it, smooth when it shrinks it. */
+  @media (min-resolution: 1.5dppx) { .px { image-rendering: pixelated; } }
+  a { color: inherit; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 750; letter-spacing: -0.02em; line-height: 1.05; margin: 0; }
+  h2 { font-size: clamp(32px, 4.6vw, 52px); font-weight: 700; font-variation-settings: "wdth" 92; }
+  h3 { font-size: 23px; letter-spacing: -0.01em; line-height: 1.2; }
+  p { margin: 0 0 14px; }
+  .lede { color: var(--muted); max-width: 62ch; font-size: 19px; }
+
+  /* Top bar */
+  .bar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--shell) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .bar .wrap { display: flex; align-items: center; gap: 18px; height: 62px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.01em; }
+  .brand img { width: 30px; height: 30px; }
+  .bar nav { display: flex; gap: 22px; margin-left: 12px; font-size: 16px; }
+  .bar nav a { text-decoration: none; color: var(--muted); }
+  .bar nav a:hover { color: var(--ink); }
+  .tools { margin-left: auto; display: flex; gap: 8px; }
+  .tool { font: 700 14px/1 "Atkinson Hyperlegible", sans-serif; color: var(--ink); background: transparent; border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 13px; cursor: pointer; min-height: 36px; }
+  .tool:hover { border-color: var(--muted); }
+  .tool svg { width: 16px; height: 16px; vertical-align: -3px; }
+  @media (max-width: 900px) { .bar nav { display: none; } }
+
+  /* Hero */
+  .hero { padding: 64px 0 40px; }
+  .hero h1 { font-size: clamp(44px, 8vw, 100px); font-weight: 700; font-variation-settings: "wdth" 88; max-width: 13ch; line-height: 0.98; letter-spacing: -0.018em; }
+  .hero .lede { margin-top: 22px; font-size: clamp(18px, 2vw, 21px); color: var(--ink); max-width: 56ch; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; border-radius: 12px; font-weight: 700; text-decoration: none; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); box-shadow: 4px 4px 0 var(--shadow); transition: transform .12s, box-shadow .12s; }
+  .btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--shadow); text-decoration: none; }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--shadow); }
+  .btn.main { background: var(--gold); color: #1f1a31; border-color: #1f1a31; }
+  .btn svg { width: 19px; height: 19px; fill: currentColor; flex: none; }
+  .small { font-size: 15px; color: var(--muted); }
+  .cta + .small { margin-top: 20px; }
+
+  /* The two screens joined by a link cable */
+  .link { position: relative; margin: 56px auto 0; max-width: 1060px; }
+  .screens { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 9vw, 120px); position: relative; z-index: 1; }
+  .screen { margin: 0; }
+  .screen .glass { background: #0d0c16; border: 3px solid var(--ink); border-radius: 10px; padding: clamp(6px, 1.4vw, 14px); box-shadow: 6px 6px 0 var(--shadow); }
+  .screen .glass img { width: 100%; border-radius: 2px; }
+  .screen figcaption { margin-top: 14px; font-size: 16px; color: var(--muted); }
+  .tag { font-family: "Silkscreen", monospace; font-size: 13px; letter-spacing: .02em; background: var(--navy); color: #f2efe6; border: 2px solid var(--gold); padding: 2px 8px; border-radius: 3px; margin-right: 8px; white-space: nowrap; }
+  .cable { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+  .cable path { fill: none; stroke: var(--cable); stroke-width: 7; stroke-linecap: round; }
+  .cable .plug { fill: var(--cable); }
+  .cable .pulse { fill: var(--gold); }
+  @media (prefers-reduced-motion: reduce) { .cable .pulse { display: none; } }
+
+  /* Sections */
+  section { padding: 88px 0; }
+  .section-head { max-width: 760px; margin-bottom: 44px; }
+  .section-head .lede { margin-top: 16px; }
+  .band { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+  /* Feature rows */
+  .feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; padding: 56px 0; border-top: 1px solid var(--line); }
+  .feature:first-of-type { border-top: 0; padding-top: 8px; }
+  .feature .text p { color: var(--muted); }
+  .feature .text p strong { color: var(--ink); }
+  .text .shot { margin-top: 28px; }
+  .feature h3 { font-size: clamp(28px, 3.2vw, 38px); font-weight: 700; font-variation-settings: "wdth" 92; margin-bottom: 14px; }
+  .feature.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .feature.flip .text { order: 2; }
+  .how { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 18px; font-size: 16px; }
+  .key { font-family: "Silkscreen", monospace; font-size: 14px; line-height: 1; min-width: 30px; text-align: center; padding: 7px 8px 6px; border-radius: 6px; background: var(--navy); color: #f2efe6; border: 2px solid var(--gold); }
+  .how .then { color: var(--muted); }
+  .facts { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+  .facts li { padding-left: 22px; position: relative; color: var(--muted); font-size: 17px; }
+  .facts li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; background: var(--gold); border: 1.5px solid var(--ink); }
+  .facts li strong { color: var(--ink); }
+  .shots { display: grid; gap: 18px; }
+  .shots.two { grid-template-columns: 1fr 1fr; align-items: start; }
+  .shot { margin: 0; }
+  .shot img { border-radius: 6px; }
+  .shot.framed img { border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--shadow); }
+  .shot figcaption { font-size: 15px; color: var(--muted); margin-top: 10px; }
+  .consoles { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .c { font-size: 14px; font-weight: 700; padding: 3px 10px; border-radius: 999px; color: #fff; }
+  .c.gba { background: var(--gba); } .c.ds { background: var(--ds); } .c.n3ds { background: var(--n3ds); }
+
+  /* Smaller items: mods and extras */
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; }
+  .item h3 { margin-bottom: 8px; }
+  .item p { color: var(--muted); font-size: 17px; }
+
+  /* Launcher */
+  .app { margin: 0; }
+  .app img { border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgba(20, 16, 40, .45); }
+  .app-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 40px; }
+  .app-row .shot img { border-radius: 10px; border: 1px solid var(--line); }
+
+  /* Games by emulator */
+  .emus { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .emu { background: var(--shell); border: 2px solid var(--ink); border-radius: 14px; padding: 24px 24px 18px; box-shadow: 5px 5px 0 var(--shadow); border-top-width: 10px; }
+  .emu.gba { border-top-color: var(--gba); } .emu.ds { border-top-color: var(--ds); } .emu.n3ds { border-top-color: var(--n3ds); }
+  .emu h3 { font-size: 26px; }
+  .emu .sys { color: var(--muted); font-size: 15px; margin: 4px 0 16px; }
+  .emu dl { margin: 0; }
+  .emu dt { font-weight: 700; font-size: 15px; margin-top: 14px; color: var(--muted); }
+  .emu dd { margin: 2px 0 0; font-size: 17px; }
+  .note { margin-top: 28px; color: var(--muted); font-size: 16px; max-width: 80ch; }
+
+  /* Download */
+  .dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .os { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .os h3 { display: flex; align-items: center; gap: 10px; }
+  .os h3 svg { width: 24px; height: 24px; fill: currentColor; }
+  .os p { color: var(--muted); font-size: 16px; margin: 0; }
+  .os .btn { margin-top: auto; align-self: flex-start; }
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .steps li { counter-increment: step; position: relative; padding-top: 52px; color: var(--muted); }
+  .steps li::before { content: counter(step); position: absolute; top: 0; left: 0; font-family: "Silkscreen", monospace; font-size: 18px; width: 38px; height: 38px; display: grid; place-items: center; background: var(--navy); color: var(--gold); border: 2px solid var(--gold); border-radius: 6px; }
+  .steps li strong { color: var(--ink); display: block; font-size: 19px; margin-bottom: 4px; }
+
+  /* Open source */
+  .forks { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .forks li { display: grid; grid-template-columns: 220px 1fr; gap: 6px 28px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .forks a.name { font-family: "Bricolage Grotesque", sans-serif; font-weight: 750; font-size: 21px; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .forks a.name:hover { text-decoration: underline; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; border: 1.5px solid var(--ink); }
+  .forks p { margin: 0; color: var(--muted); font-size: 17px; }
+
+  /* FAQ */
+  .faq { max-width: 820px; }
+  .faq details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+  .faq details:first-of-type { border-top: 1px solid var(--line); }
+  .faq summary { cursor: pointer; font-weight: 700; font-size: 19px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-family: "Silkscreen", monospace; color: var(--gold-ink); }
+  .faq details[open] summary::after { content: "-"; }
+  .faq details p { color: var(--muted); margin: 12px 0 0; }
+
+  footer { padding: 48px 0 64px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  footer .legal { max-width: 80ch; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; }
+
+  @media (max-width: 900px) {
+    .feature, .feature.flip { grid-template-columns: 1fr; gap: 28px; }
+    .feature.flip .text { order: 0; }
+    .grid3, .emus, .dl, .steps, .app-row { grid-template-columns: 1fr; }
+    .forks li { grid-template-columns: 1fr; }
+    section { padding: 64px 0; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 16px; }
+    .hero { padding-top: 40px; }
+    .shots.two { grid-template-columns: 1fr; }
+    .screen figcaption { font-size: 14px; }
+    .tag { display: inline-block; margin-bottom: 4px; }
+    .btn { padding: 12px 16px; }
+  }
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <img src="logo.png" alt=""><b>Coop Link</b>
-  <nav><a href="#features">Features</a><a href="#games">Games</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="https://github.com/coaxel2/coop-link-releases">GitHub</a></nav>
+
+<header class="bar"><div class="wrap">
+  <a class="brand" href="#top"><img src="logo.png" alt="" width="30" height="30">Coop Link</a>
+  <nav aria-label="Sections">
+    <a href="#features"><span lang="en">Features</span><span lang="fr">Fonctions</span></a>
+    <a href="#games"><span lang="en">Games</span><span lang="fr">Jeux</span></a>
+    <a href="#download"><span lang="en">Download</span><span lang="fr">Télécharger</span></a>
+    <a href="#source"><span lang="en">Open source</span><span lang="fr">Code source</span></a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="tools">
+    <button class="tool" id="lang" type="button"><span lang="en" title="Lire en français">FR</span><span lang="fr" title="Read in English">EN</span></button>
+    <button class="tool" id="theme" type="button" aria-label="Theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 0 18zm0-2a11 11 0 1 1 0 22 11 11 0 0 1 0-22z"/></svg> <span id="theme-name"></span></button>
+  </div>
 </div></header>
 
+<main id="top">
+
 <div class="hero"><div class="wrap">
-  <img class="logo" src="logo.png" alt="Coop Link logo">
-  <h1>The classic Pokemon games,<br><span>together online</span></h1>
-  <p class="lead">See your friends walk on your map, trade on the spot and fight real 1v1 battles, in 28 games from Game Boy to 3DS. Everyone plays their own save, from home.</p>
-  <div class="buttons">
-    <a class="btn primary" href="https://github.com/coaxel2/coop-link-releases/releases/latest"><svg viewBox="0 0 24 24"><path d="M3 5.5 10 4.5v7H3zm0 13 7 1v-7H3zm8 1.1L21 21v-8.5H11zm0-15.2v7.1h10V3z"/></svg>Download for Windows</a>
-    <a class="btn" href="https://github.com/coaxel2/coop-link-releases/releases?q=mac-&amp;expanded=true"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8 2.2-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>macOS</a>
-    <a class="btn" href="https://github.com/coaxel2/coop-link-releases/releases?q=linux-&amp;expanded=true"><svg viewBox="0 0 24 24"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.6 0 1.6.4 2.6.1 3.6-.4 1.3-2.6 3.4-2.9 6.2-.2 1.6.5 2.4 1.3 2.8-.4.6-.6 1.4.4 1.9 1.2.6 2.6-.4 4.5-.4s3.3 1 4.5.4c1-.5.8-1.3.4-1.9.8-.4 1.5-1.2 1.3-2.8-.3-2.8-2.5-4.9-2.9-6.2-.3-1 .1-2 .1-3.6C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a>
+  <h1><span lang="en">The link cable, now over the internet.</span><span lang="fr">Le câble Link passe par Internet.</span></h1>
+  <p class="lede" lang="en">Play the classic Pokemon games with your friends, each on your own save: you see each other on the map, you trade, you fight real 1v1 battles and you join each other. 28 games, from Game Boy to 3DS, up to 8 players.</p>
+  <p class="lede" lang="fr">Joue aux Pokémon classiques avec tes amis, chacun sur sa propre partie : vous vous voyez sur la carte, vous échangez, vous vous affrontez en vrai 1 contre 1 et vous vous rejoignez. 28 jeux, de la Game Boy à la 3DS, jusqu'à 8 joueurs.</p>
+  <div class="cta">
+    <a class="btn main" href="https://github.com/coaxel2/coop-link-releases/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zm0 13 7 1v-7H3zm8 1.1L21 21v-8.5H11zm0-15.2v7.1h10V3z"/></svg><span lang="en">Download for Windows</span><span lang="fr">Télécharger pour Windows</span></a>
+    <a class="btn" href="https://github.com/coaxel2/coop-link-releases/releases?q=mac-&amp;expanded=true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8 2.2-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>macOS</a>
+    <a class="btn" href="https://github.com/coaxel2/coop-link-releases/releases?q=linux-&amp;expanded=true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.6 0 1.6.4 2.6.1 3.6-.4 1.3-2.6 3.4-2.9 6.2-.2 1.6.5 2.4 1.3 2.8-.4.6-.6 1.4.4 1.9 1.2.6 2.6-.4 4.5-.4s3.3 1 4.5.4c1-.5.8-1.3.4-1.9.8-.4 1.5-1.2 1.3-2.8-.3-2.8-2.5-4.9-2.9-6.2-.3-1 .1-2 .1-3.6C15.4 3.9 14.2 2 12 2z"/></svg>Linux</a>
   </div>
-  <p class="note">Free · Windows, macOS (Apple Silicon), Linux · No ROM included, bring your own games</p>
-  <div class="demo"><img src="demo.gif" alt="Two players in Pokemon Emerald see each other on the map, open the player menu and start a real online battle" loading="lazy"></div>
+  <p class="small" lang="en">Free. Windows 10 and 11, macOS on Apple Silicon, Linux x86_64. No game included: you play your own.</p>
+  <p class="small" lang="fr">Gratuit. Windows 10 et 11, macOS sur Apple Silicon, Linux x86_64. Aucun jeu fourni : tu joues avec les tiens.</p>
+
+  <div class="link">
+    <div class="screens">
+      <figure class="screen">
+        <div class="glass"><img class="px" src="img/hero-p1.gif" width="480" height="432" alt="Player 1 in Pokemon Crystal: BETA stands next to him on the map, then the trade window, then the battle and its result" data-alt-fr="Joueur 1 dans Pokémon Cristal : BETA est à côté de lui sur la carte, puis la fenêtre d'échange, puis le combat et son résultat"></div>
+        <figcaption><span class="tag">ALPHA</span><span lang="en">on his computer, in his own game</span><span lang="fr">sur son ordinateur, dans sa partie</span></figcaption>
+      </figure>
+      <figure class="screen">
+        <div class="glass"><img class="px" src="img/hero-p2.gif" width="480" height="432" alt="Player 2 at the same moment, in his own game: ALPHA next to him, the trade request, the battle and its result" data-alt-fr="Joueur 2 au même moment, dans sa partie : ALPHA à côté de lui, la demande d'échange, le combat et son résultat"></div>
+        <figcaption><span class="tag">BETA</span><span lang="en">somewhere else, in his own game</span><span lang="fr">ailleurs, dans sa propre partie</span></figcaption>
+      </figure>
+    </div>
+    <svg class="cable" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" id="cable"></svg>
+  </div>
 </div></div>
 
 <section id="features"><div class="wrap">
-  <h2>Everything the old link cable did, over the internet</h2>
-  <p class="sub">Coop Link runs your games in its own emulators, Coop Link DS, GBA and 3DS (forks of melonDS, mGBA and Azahar), and connects up to 8 players in one room. Each player keeps their own save and their own story.</p>
-  <div class="grid">
-    <div class="feat"><div class="ico">👥</div><h3>See each other</h3><p>Your friends appear on your map with their name and their walking animation, wherever you both are.</p></div>
-    <div class="feat"><div class="ico">⇄</div><h3>Trade on the spot</h3><p>Face a friend, press A, choose Trade. Trade evolutions included.</p></div>
-    <div class="feat"><div class="ico">⚔</div><h3>Real 1v1 battles</h3><p>Each player picks their own moves and switches, on both screens. Nothing is lost afterwards.</p></div>
-    <div class="feat"><div class="ico">➜</div><h3>Join a friend</h3><p>Hold L and R, pick a friend, and you arrive next to them.</p></div>
-    <div class="feat"><div class="ico">★</div><h3>Friends list</h3><p>Create an account and see which friends are online, since when, and what they are playing.</p></div>
-    <div class="feat"><div class="ico">🎲</div><h3>Make it yours</h3><p>Randomizer with a shareable game code, rebalancing, patches, two-player Nuzlocke, level cap and more.</p></div>
+  <div class="section-head">
+    <h2><span lang="en">What the cable used to do, and more</span><span lang="fr">Ce que faisait le câble, et plus encore</span></h2>
+    <p class="lede" lang="en">Each player keeps their own save, their own story and their own computer. The modified emulators put the others in your world, and everything happens on the spot, in front of your friend: no Union Room, no Cable Club.</p>
+    <p class="lede" lang="fr">Chaque joueur garde sa sauvegarde, son histoire et son ordinateur. Les émulateurs modifiés mettent les autres dans ton monde, et tout se passe sur place, devant ton ami : pas de Salle Union, pas de Club Câble.</p>
   </div>
-  <div class="shots">
-    <img src="see-each-other.png" alt="Two players see each other on the map, each on their own screen" loading="lazy">
-    <img src="menu.png" alt="The player menu: Trade, Battle, Greet" loading="lazy">
+
+  <article class="feature">
+    <div class="text">
+      <h3><span lang="en">See each other</span><span lang="fr">Se voir</span></h3>
+      <p lang="en">Your friends walk on your map, with their name above their head and their real movement. When a friend is somewhere else, a corner of the screen tells you so. Up to 8 players in one room.</p>
+      <p lang="fr">Tes amis marchent sur ta carte, avec leur nom au-dessus de la tête et leurs vrais mouvements. Quand un ami est ailleurs, un coin de l'écran te le signale. Jusqu'à 8 joueurs dans un salon.</p>
+      <ul class="facts">
+        <li lang="en"><strong>Game Boy:</strong> in the colours of each game, hidden when a menu or a dialogue is open.</li>
+        <li lang="fr"><strong>Game Boy :</strong> aux couleurs de chaque jeu, cachés quand un menu ou un dialogue est ouvert.</li>
+        <li lang="en"><strong>Game Boy Advance:</strong> they walk under the roofs and the trees and follow the game's fades.</li>
+        <li lang="fr"><strong>Game Boy Advance :</strong> ils passent sous les toits et les arbres et suivent les fondus du jeu.</li>
+        <li lang="en"><strong>3DS:</strong> in 3D. On Sun, Moon, Ultra Sun and Ultra Moon, your friend shows up with their own character, outfit and gestures.</li>
+        <li lang="fr"><strong>3DS :</strong> en 3D. Sur Soleil, Lune, Ultra-Soleil et Ultra-Lune, ton ami apparaît avec son vrai personnage, sa tenue et ses gestes.</li>
+      </ul>
+      <figure class="shot framed"><img class="px" src="img/see-ds.png" width="512" height="384" loading="lazy" alt="Pokemon Black 2: the other player stands in the hero's bedroom" data-alt-fr="Pokémon Noire 2 : l'autre joueur est dans la chambre du héros"><figcaption lang="en">Pokemon Black 2, Coop Link DS</figcaption><figcaption lang="fr">Pokémon Noire 2, Coop Link DS</figcaption></figure>
+    </div>
+    <div class="shots">
+      <figure class="shot framed"><img class="px" src="img/see-3ds.png" width="800" height="480" loading="lazy" alt="Pokemon X: the other player, labelled J1, stands next to the hero in town, with the hint A: menu with J1" data-alt-fr="Pokémon X : l'autre joueur, nommé J1, se tient à côté du héros en ville, avec l'aide A : menu avec J1"><figcaption lang="en">Pokemon X, Coop Link 3DS</figcaption><figcaption lang="fr">Pokémon X, Coop Link 3DS</figcaption></figure>
+      <figure class="shot"><img class="px" src="img/see-gameboy.png" width="992" height="288" loading="lazy" alt="Red, Yellow and Gold: BETA appears next to the player in each game" data-alt-fr="Rouge, Jaune et Or : BETA apparaît à côté du joueur dans chaque jeu"><figcaption lang="en">Red, Yellow and Gold, Coop Link GBA</figcaption><figcaption lang="fr">Rouge, Jaune et Or, Coop Link GBA</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="feature flip">
+    <div class="text">
+      <h3><span lang="en">Trade on the spot</span><span lang="fr">Échanger sur place</span></h3>
+      <div class="how"><span class="key">A</span><span class="then" lang="en">in front of a friend, then</span><span class="then" lang="fr">devant un ami, puis</span><span class="key" lang="en">TRADE</span><span class="key" lang="fr">ÉCHANGER</span></div>
+      <p lang="en">Your friend gets the request, each of you picks a Pokemon from your team, you both confirm and the Pokemon changes hands. Pokemon that evolve by trading evolve, on Game Boy Advance, DS and the Sun and Moon generation.</p>
+      <p lang="fr">Ton ami reçoit la demande, chacun choisit un Pokémon de son équipe, vous confirmez et le Pokémon change de main. Les Pokémon qui évoluent par échange évoluent, sur Game Boy Advance, sur DS et sur la génération de Soleil et Lune.</p>
+      <p lang="en">Trades happen between games of the same generation, as with the real cable.</p>
+      <p lang="fr">On échange entre jeux de la même génération, comme avec le vrai câble.</p>
+    </div>
+    <div class="shots">
+      <figure class="shot"><img class="px" src="img/trade-gameboy.png" width="984" height="432" loading="lazy" alt="Pokemon Crystal: on one side, ALPHA wants to trade with you, yes or no; on the other, you give PIKA level 60 and receive PIKA level 22" data-alt-fr="Pokémon Cristal : d'un côté, ALPHA veut faire un échange avec toi, oui ou non ; de l'autre, tu donnes PIKA N.60 et tu reçois PIKA N.22"><figcaption lang="en">Both sides of one trade, Pokemon Crystal</figcaption><figcaption lang="fr">Les deux côtés d'un même échange, Pokémon Cristal</figcaption></figure>
+      <figure class="shot framed" style="max-width:420px"><img class="px" src="img/trade-ds.png" width="512" height="384" loading="lazy" alt="Pokemon Black 2: you give RATTATA level 14 and receive ROUCOOL level 12" data-alt-fr="Pokémon Noire 2 : tu donnes RATTATA N.14 et tu reçois ROUCOOL N.12"><figcaption lang="en">Pokemon Black 2</figcaption><figcaption lang="fr">Pokémon Noire 2</figcaption></figure>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="text">
+      <h3><span lang="en">Real 1v1 battles</span><span lang="fr">De vrais combats 1 contre 1</span></h3>
+      <div class="how"><span class="key">A</span><span class="then" lang="en">in front of a friend, then</span><span class="then" lang="fr">devant un ami, puis</span><span class="key" lang="en">BATTLE</span><span class="key" lang="fr">COMBATTRE</span></div>
+      <p lang="en">The battle starts where you stand. Both games play the same battle, each player chooses their own moves and their own switches, and both screens tell the same story with the same winner.</p>
+      <p lang="fr">Le combat se lance là où vous êtes. Les deux jeux jouent le même combat, chacun choisit ses attaques et ses remplaçants, et les deux écrans racontent le même combat, avec le même gagnant.</p>
+      <ul class="facts">
+        <li lang="en"><strong>Nothing is lost:</strong> no experience, your team, money and items come back as before, no trip to the Pokemon Center.</li>
+        <li lang="fr"><strong>Rien ne se perd :</strong> pas d'expérience, ton équipe, ton argent et tes objets reviennent comme avant, pas de retour au Centre Pokémon.</li>
+        <li lang="en"><strong>Run</strong> gives up the battle on DS and 3DS: the one who gives up loses.</li>
+        <li lang="fr"><strong>FUITE</strong> abandonne le combat sur DS et 3DS : celui qui abandonne perd.</li>
+        <li lang="en"><strong>If your friend leaves</strong> in the middle of a battle, nobody stays stuck: after a minute the battle ends, or on 3DS the computer takes over their team.</li>
+        <li lang="fr"><strong>Si ton ami quitte</strong> en plein combat, personne ne reste bloqué : au bout d'une minute le combat se termine, ou sur 3DS l'ordinateur reprend son équipe.</li>
+        <li lang="en"><strong>On all 28 games.</strong> A real 1v1 needs two games of the same family (Black with White, Sun with Moon...). Otherwise you face your friend's team, played by the game.</li>
+        <li lang="fr"><strong>Sur les 28 jeux.</strong> Le vrai 1 contre 1 se joue entre jeux d'une même famille (Noire avec Blanche, Soleil avec Lune...). Sinon, tu affrontes l'équipe de ton ami, menée par le jeu.</li>
+      </ul>
+      <figure class="shot framed" style="max-width:440px"><img class="px" src="img/battle-3ds.png" width="800" height="960" loading="lazy" alt="Pokemon Alpha Sapphire: PIKA faces Blastoise, the Fight button on the touch screen" data-alt-fr="Pokémon Saphir Alpha : PIKA face à Tortank, le bouton Attaque sur l'écran tactile"><figcaption lang="en">Pokemon Alpha Sapphire, Coop Link 3DS</figcaption><figcaption lang="fr">Pokémon Saphir Alpha, Coop Link 3DS</figcaption></figure>
+    </div>
+    <div class="shots">
+      <figure class="shot"><img class="px" src="img/battle-ds.png" width="1048" height="768" loading="lazy" alt="Pokemon Black 2 on both players' DS: the same battle starts on each side, against J1 on one screen and against J0 on the other" data-alt-fr="Pokémon Noire 2 sur la DS des deux joueurs : le même combat commence de chaque côté, contre J1 sur un écran et contre J0 sur l'autre"><figcaption lang="en">The same battle on both DS, Pokemon Black 2</figcaption><figcaption lang="fr">Le même combat sur les deux DS, Pokémon Noire 2</figcaption></figure>
+      <div class="shots two">
+        <figure class="shot"><img class="px" src="img/battle-gba.png" width="976" height="320" loading="lazy" alt="Pokemon Emerald: each player sends out PIKA in the same battle" data-alt-fr="Pokémon Émeraude : chaque joueur envoie PIKA dans le même combat"><figcaption lang="en">Pokemon Emerald</figcaption><figcaption lang="fr">Pokémon Émeraude</figcaption></figure>
+        <figure class="shot"><img class="px" src="img/battle-end.png" width="656" height="288" loading="lazy" alt="Pokemon Crystal after the battle: you won against BETA on one side, you lost against ALPHA on the other" data-alt-fr="Pokémon Cristal après le combat : tu as gagné contre BETA d'un côté, tu as perdu contre ALPHA de l'autre"><figcaption lang="en">The result, back on the map</figcaption><figcaption lang="fr">Le résultat, de retour sur la carte</figcaption></figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="feature flip">
+    <div class="text">
+      <h3><span lang="en">Join a friend</span><span lang="fr">Rejoindre un ami</span></h3>
+      <div class="how"><span class="key">L</span><span class="then">+</span><span class="key">R</span><span class="then" lang="en">held, then</span><span class="then" lang="fr">maintenus, puis</span><span class="key" lang="en">JOIN</span><span class="key" lang="fr">REJOINDRE</span></div>
+      <p lang="en">The co-op panel opens over the game. Pick a friend and you arrive next to them, even in another town, as long as you have already been there.</p>
+      <p lang="fr">Le panneau co-op s'ouvre par-dessus le jeu. Choisis un ami et tu arrives à côté de lui, même dans une autre ville, du moment que tu y es déjà allé.</p>
+      <p lang="en">In the same panel: <strong>Greet</strong> shows an emotion bubble over your head, and on the Game Boy Advance games and Black 2 and White 2, <strong>Gender</strong> and <strong>Outfit</strong> change how your hero looks.</p>
+      <p lang="fr">Dans le même panneau : <strong>Saluer</strong> affiche une bulle au-dessus de ta tête, et sur les jeux Game Boy Advance, Noire 2 et Blanche 2, <strong>Sexe</strong> et <strong>Tenue</strong> changent l'allure de ton héros.</p>
+      <p class="small" lang="en">Joining is still experimental on the Game Boy games.</p>
+      <p class="small" lang="fr">Rejoindre reste expérimental sur les jeux Game Boy.</p>
+    </div>
+    <div class="shots two">
+      <figure class="shot framed"><img class="px" src="img/join.gif" width="480" height="432" loading="lazy" alt="Pokemon Crystal: BETA is elsewhere, the co-op panel offers to join BETA, and the player arrives next to him" data-alt-fr="Pokémon Cristal : BETA est ailleurs, le panneau co-op propose de rejoindre BETA, et le joueur arrive à côté de lui"><figcaption lang="en">From another house to your friend, Pokemon Crystal</figcaption><figcaption lang="fr">D'une maison à côté de ton ami, Pokémon Cristal</figcaption></figure>
+      <figure class="shot"><img class="px" src="img/panel-gba.png" width="651" height="357" loading="lazy" alt="The co-op panel in Pokemon Emerald: gender, outfit, join BETA, greet" data-alt-fr="Le panneau co-op dans Pokémon Émeraude : sexe, tenue, rejoindre BETA, saluer"><figcaption lang="en">The co-op panel, Pokemon Emerald</figcaption><figcaption lang="fr">Le panneau co-op, Pokémon Émeraude</figcaption></figure>
+    </div>
+  </article>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="section-head">
+    <h2><span lang="en">Little things that make it a shared adventure</span><span lang="fr">Ce qui en fait une vraie aventure à plusieurs</span></h2>
+  </div>
+  <div class="grid3">
+    <div class="item">
+      <h3><span lang="en">News from the others</span><span lang="fr">Les nouvelles des autres</span></h3>
+      <p lang="en">A banner tells you when a friend catches a Pokemon (shinies included), when one evolves or hatches, and when they earn a badge.</p>
+      <p lang="fr">Un bandeau te prévient quand un ami attrape un Pokémon (chromatiques compris), quand l'un évolue ou éclôt, et quand il gagne un badge.</p>
+    </div>
+    <div class="item">
+      <h3><span lang="en">Soul Link</span><span lang="fr">Soul Link</span></h3>
+      <p lang="en">A Nuzlocke for several players: the first Pokemon each of you gets in a zone are linked. If one faints, all of them are gone.</p>
+      <p lang="fr">Un Nuzlocke à plusieurs : les premiers Pokémon que chacun obtient dans une zone sont liés. Si l'un tombe K.O., tous sont perdus.</p>
+    </div>
+    <div class="item">
+      <h3><span lang="en">Level cap</span><span lang="fr">Niveau plafond</span></h3>
+      <p lang="en">Your Pokemon do not go above the best Pokemon of the next Gym Leader, then of the League. The cap rises with each badge.</p>
+      <p lang="fr">Tes Pokémon ne dépassent pas le niveau du meilleur Pokémon du prochain champion d'arène, puis de la Ligue. Le plafond monte à chaque badge.</p>
+    </div>
+    <div class="item">
+      <h3><span lang="en">Roulette and blackjack</span><span lang="fr">Roulette et blackjack</span></h3>
+      <p lang="en">Hold Select for a roulette, Start for a blackjack table, and bet your Pokedollars right in the game.</p>
+      <p lang="fr">Garde Select appuyé pour une roulette, Start pour une table de blackjack, et mise tes Pokédollars en plein jeu.</p>
+    </div>
+    <div class="item">
+      <h3><span lang="en">Same randomized game</span><span lang="fr">La même partie randomisée</span></h3>
+      <p lang="en">Randomize or rebalance a game, then send the game code to your friend: same options, same seed, exactly the same game on their side.</p>
+      <p lang="fr">Randomise ou rééquilibre une partie, puis envoie le code de partie à ton ami : mêmes options, même graine, exactement le même jeu chez lui.</p>
+    </div>
+    <div class="item">
+      <h3><span lang="en">Battles that hold on</span><span lang="fr">Des combats qui tiennent</span></h3>
+      <p lang="en">If the connection to the relay drops during a battle, the game reconnects by itself and the battle goes on where it was.</p>
+      <p lang="fr">Si la connexion au relais tombe pendant un combat, le jeu se reconnecte tout seul et le combat reprend là où il en était.</p>
+    </div>
   </div>
 </div></section>
 
-<section id="games" style="background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
-  <h2>28 games, from Game Boy to 3DS</h2>
-  <p class="sub">Every game supports seeing each other, trading, real 1v1 battles and joining a friend.</p>
-  <div class="scroll"><table>
-    <tr><th>Generation</th><th>Games</th><th>Console</th></tr>
-    <tr><td>1 and 2</td><td>Red, Blue, Yellow, Gold, Silver, Crystal</td><td>Game Boy / Color</td></tr>
-    <tr><td>3</td><td>Ruby, Sapphire, Emerald, FireRed, LeafGreen</td><td>Game Boy Advance</td></tr>
-    <tr><td>4</td><td>Diamond, Pearl, Platinum, HeartGold, SoulSilver</td><td>Nintendo DS</td></tr>
-    <tr><td>5</td><td>Black, White, Black 2, White 2</td><td>Nintendo DS</td></tr>
-    <tr><td>6</td><td>X, Y, Omega Ruby, Alpha Sapphire</td><td>Nintendo 3DS</td></tr>
-    <tr><td>7</td><td>Sun, Moon, Ultra Sun, Ultra Moon</td><td>Nintendo 3DS</td></tr>
-  </table></div>
-  <p class="note" style="text-align:left">Plus early support for seven Mystery Dungeon games. Developed and tested with European (French) dumps of the Game Boy and GBA games.</p>
-</div></section>
-
-<section id="install"><div class="wrap">
-  <h2>Ready in three steps</h2>
-  <p class="sub">No account needed to play. The launcher updates itself.</p>
-  <div class="steps">
-    <div class="step"><h3>Download</h3><p>Get the launcher for your system, unzip it and open it.</p></div>
-    <div class="step"><h3>Add your game</h3><p>Click the + and choose your own game file. The launcher recognises it.</p></div>
-    <div class="step"><h3>Play together</h3><p>One player clicks Host and sends the room code, the others click Join and type it.</p></div>
+<section id="launcher"><div class="wrap">
+  <div class="section-head">
+    <h2><span lang="en">One launcher for every game</span><span lang="fr">Un seul lanceur pour tous les jeux</span></h2>
+    <p class="lede" lang="en">Add your games once. Each game shows what it can do with friends, each game you start has its own save with automatic backups, and Host and Join are always one click away.</p>
+    <p class="lede" lang="fr">Ajoute tes jeux une fois. Chaque jeu montre ce qu'il permet à plusieurs, chaque partie a sa sauvegarde avec des copies automatiques, et Héberger et Rejoindre sont toujours à un clic.</p>
+  </div>
+  <figure class="app">
+    <img class="on-light" src="img/launcher-light.png" width="1600" height="1088" loading="lazy" alt="The Coop Link launcher: the library sorted by generation, Pokemon Emerald selected with its co-op features and its games, and the Play alone, Host and Join buttons" data-alt-fr="Le lanceur Coop Link : la bibliothèque rangée par génération, Pokémon Émeraude choisi avec ses possibilités à plusieurs et ses parties, et les boutons Jouer seul, Héberger et Rejoindre">
+    <img class="on-dark" src="img/launcher-dark.png" width="1600" height="1088" loading="lazy" alt="The Coop Link launcher in its dark theme" data-alt-fr="Le lanceur Coop Link dans son thème sombre">
+  </figure>
+  <div class="app-row">
+    <figure class="shot">
+      <img class="on-light" src="img/new-game-light.png" width="1000" height="930" loading="lazy" alt="Creating a randomized game: starters, wild Pokemon, trainers and a seed" data-alt-fr="Créer une partie randomisée : starters, Pokémon sauvages, dresseurs et une graine">
+      <img class="on-dark" src="img/new-game-dark.png" width="1000" height="930" loading="lazy" alt="Creating a randomized game" data-alt-fr="Créer une partie randomisée">
+      <figcaption lang="en">Randomizer, rebalancing, patches (Project PM and others), and the intro skipped if you want.</figcaption>
+      <figcaption lang="fr">Randomisation, rééquilibrage, patchs (Project PM et d'autres), et l'introduction passée si tu veux.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img class="on-light" src="img/friends-light.png" width="900" height="900" loading="lazy" alt="The friends window: a friend request, and friends online with the game they are playing" data-alt-fr="La fenêtre des amis : une demande reçue, et les amis en ligne avec le jeu auquel ils jouent">
+      <img class="on-dark" src="img/friends-dark.png" width="900" height="900" loading="lazy" alt="The friends window" data-alt-fr="La fenêtre des amis">
+      <figcaption lang="en">An optional account: add friends by their name and see who is online and what they play.</figcaption>
+      <figcaption lang="fr">Un compte facultatif : ajoute tes amis par leur pseudo et vois qui est en ligne et à quoi il joue.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img class="on-light" src="img/appearance-light.png" width="1000" height="497" loading="lazy" alt="The Appearance settings: theme, accent colour, text size" data-alt-fr="Les réglages d'apparence : thème, couleur d'accent, taille du texte">
+      <img class="on-dark" src="img/appearance-dark.png" width="1000" height="497" loading="lazy" alt="The Appearance settings" data-alt-fr="Les réglages d'apparence">
+      <figcaption lang="en">Shared keys, picture and sound for the three emulators, fifteen themes, and updates offered by the launcher itself.</figcaption>
+      <figcaption lang="fr">Touches, image et son communs aux trois émulateurs, quinze thèmes, et des mises à jour proposées par le lanceur lui-même.</figcaption>
+    </figure>
   </div>
 </div></section>
 
-<section id="faq" style="padding-top:0"><div class="wrap">
-  <h2>Questions</h2>
-  <details><summary>Where do I get the games?</summary><p>From your own cartridges or game cards. Coop Link includes no game, no BIOS and no key, and links to none.</p></details>
-  <details><summary>Do my friends need the same version?</summary><p>Yes, everyone in a room uses the same launcher version. The launcher offers each update by itself.</p></details>
-  <details><summary>Does it change my game files?</summary><p>No. The emulators read the game memory and draw your friends; your game files stay as they are.</p></details>
-  <details><summary>Is it free?</summary><p>Yes. Its emulators are open source forks of melonDS, mGBA and Azahar: <a href="https://github.com/coaxel2/coop-link-ds">Coop Link DS</a>, <a href="https://github.com/coaxel2/coop-link-gba">Coop Link GBA</a> and <a href="https://github.com/coaxel2/coop-link-3ds">Coop Link 3DS</a>.</p></details>
-  <div class="legal"><b>Fan project.</b> Not affiliated with, endorsed by or connected to Nintendo, Game Freak, Creatures or The Pokemon Company. Pokemon is a trademark of its owners. No ROM, BIOS, firmware, encryption key or save file is included, linked or distributed. Use your own legally owned games.</div>
+<section id="games" class="band"><div class="wrap">
+  <div class="section-head">
+    <h2><span lang="en">28 games, from Game Boy to 3DS</span><span lang="fr">28 jeux, de la Game Boy à la 3DS</span></h2>
+    <p class="lede" lang="en">Every one of them lets you see each other, trade, battle and join a friend. Coop Link picks the right emulator for each game.</p>
+    <p class="lede" lang="fr">Dans chacun, vous vous voyez, vous échangez, vous combattez et vous vous rejoignez. Coop Link choisit le bon émulateur pour chaque jeu.</p>
+  </div>
+  <div class="emus">
+    <div class="emu gba">
+      <h3>Coop Link GBA</h3>
+      <p class="sys">Game Boy, Game Boy Color, Game Boy Advance</p>
+      <dl>
+        <dt lang="en">Generation 1</dt><dt lang="fr">1re génération</dt>
+        <dd lang="en">Red, Blue, Yellow</dd><dd lang="fr">Rouge, Bleu, Jaune</dd>
+        <dt lang="en">Generation 2</dt><dt lang="fr">2e génération</dt>
+        <dd lang="en">Gold, Silver, Crystal</dd><dd lang="fr">Or, Argent, Cristal</dd>
+        <dt lang="en">Generation 3</dt><dt lang="fr">3e génération</dt>
+        <dd lang="en">Ruby, Sapphire, Emerald, FireRed, LeafGreen</dd><dd lang="fr">Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille</dd>
+      </dl>
+    </div>
+    <div class="emu ds">
+      <h3>Coop Link DS</h3>
+      <p class="sys">Nintendo DS</p>
+      <dl>
+        <dt lang="en">Generation 4</dt><dt lang="fr">4e génération</dt>
+        <dd lang="en">Diamond, Pearl, Platinum, HeartGold, SoulSilver</dd><dd lang="fr">Diamant, Perle, Platine, Or HeartGold, Argent SoulSilver</dd>
+        <dt lang="en">Generation 5</dt><dt lang="fr">5e génération</dt>
+        <dd lang="en">Black, White, Black 2, White 2</dd><dd lang="fr">Noire, Blanche, Noire 2, Blanche 2</dd>
+      </dl>
+    </div>
+    <div class="emu n3ds">
+      <h3>Coop Link 3DS</h3>
+      <p class="sys">Nintendo 3DS</p>
+      <dl>
+        <dt lang="en">Generation 6</dt><dt lang="fr">6e génération</dt>
+        <dd lang="en">X, Y, Omega Ruby, Alpha Sapphire</dd><dd lang="fr">X, Y, Rubis Oméga, Saphir Alpha</dd>
+        <dt lang="en">Generation 7</dt><dt lang="fr">7e génération</dt>
+        <dd lang="en">Sun, Moon, Ultra Sun, Ultra Moon</dd><dd lang="fr">Soleil, Lune, Ultra-Soleil, Ultra-Lune</dd>
+      </dl>
+    </div>
+  </div>
+  <p class="note" lang="en">Developed and tested with the European (French) versions of the Game Boy and Game Boy Advance games: other languages may not work. 3DS games must be decrypted dumps. Games from different generations can share a room; trading stays within one generation.</p>
+  <p class="note" lang="fr">Développé et testé avec les versions européennes (françaises) des jeux Game Boy et Game Boy Advance : d'autres langues peuvent ne pas marcher. Les jeux 3DS doivent être des copies déchiffrées. Des jeux de générations différentes peuvent partager un salon ; les échanges restent dans une même génération.</p>
+
+  <article class="feature" style="margin-top:56px; border-top:1px solid var(--line); padding-top:56px">
+    <div class="text">
+      <h3><span lang="en">Mystery Dungeon, early support</span><span lang="fr">Donjon Mystère, premiers pas</span></h3>
+      <p lang="en">Red and Blue Rescue Team, Explorers of Time, Darkness and Sky, Gates to Infinity and Super Mystery Dungeon: each player follows their own story, you see each other in the dungeons, and in the same dungeon everyone gets the same floors. No trading or battling in these games.</p>
+      <p lang="fr">Équipe de Secours Rouge et Bleue, Explorateurs du Temps, de l'Ombre et du Ciel, Les Portes de l'Infini et Méga Donjon Mystère : chacun suit sa propre histoire, vous vous voyez dans les donjons, et dans le même donjon tout le monde a les mêmes étages. Pas d'échange ni de combat dans ces jeux.</p>
+      <p class="small" lang="en">This part is paused for now and less tested than the classic games.</p>
+      <p class="small" lang="fr">Cette partie est en pause pour l'instant, et moins testée que les jeux classiques.</p>
+    </div>
+    <div class="shots">
+      <figure class="shot"><img class="px" src="img/pmd-explorers.png" width="1024" height="384" loading="lazy" alt="Explorers of Sky: the host and the guest on the same dungeon floor, each seeing the other" data-alt-fr="Explorateurs du Ciel : l'hôte et l'invité au même étage du donjon, chacun voit l'autre"><figcaption lang="en">Same floor on both sides, Explorers of Sky</figcaption><figcaption lang="fr">Le même étage des deux côtés, Explorateurs du Ciel</figcaption></figure>
+      <figure class="shot framed" style="max-width:360px"><img class="px" src="img/pmd-red.png" width="480" height="320" loading="lazy" alt="Red Rescue Team: the friend's Charmander, labelled J1, in the team base" data-alt-fr="Équipe de Secours Rouge : le Salamèche de l'ami, nommé J1, dans la base"><figcaption lang="en">Red Rescue Team</figcaption><figcaption lang="fr">Équipe de Secours Rouge</figcaption></figure>
+    </div>
+  </article>
 </div></section>
+
+<section id="download"><div class="wrap">
+  <div class="section-head">
+    <h2><span lang="en">Download</span><span lang="fr">Télécharger</span></h2>
+    <p class="lede" lang="en">Free, with no account needed to play. Everyone in a room needs the same launcher version; the launcher offers each update by itself.</p>
+    <p class="lede" lang="fr">Gratuit, sans compte pour jouer. Tout le monde dans un salon doit avoir la même version du lanceur ; le lanceur propose chaque mise à jour tout seul.</p>
+  </div>
+  <div class="dl">
+    <div class="os">
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zm0 13 7 1v-7H3zm8 1.1L21 21v-8.5H11zm0-15.2v7.1h10V3z"/></svg>Windows</h3>
+      <p lang="en">Windows 10 and 11. Unzip, then open <code>Pokemon Coop.exe</code>.</p>
+      <p lang="fr">Windows 10 et 11. Décompresse, puis ouvre <code>Pokemon Coop.exe</code>.</p>
+      <a class="btn main" href="https://github.com/coaxel2/coop-link-releases/releases/latest"><span lang="en">Latest version</span><span lang="fr">Dernière version</span></a>
+    </div>
+    <div class="os">
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8 2.2-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>macOS</h3>
+      <p lang="en">Apple Silicon. Drag the app to Applications, then right-click and Open the first time.</p>
+      <p lang="fr">Apple Silicon. Glisse l'app dans Applications, puis clic droit et Ouvrir la première fois.</p>
+      <a class="btn" href="https://github.com/coaxel2/coop-link-releases/releases?q=mac-&amp;expanded=true"><span lang="en">macOS versions</span><span lang="fr">Versions macOS</span></a>
+    </div>
+    <div class="os">
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-2.2 0-3.4 1.9-3.4 4.6 0 1.6.4 2.6.1 3.6-.4 1.3-2.6 3.4-2.9 6.2-.2 1.6.5 2.4 1.3 2.8-.4.6-.6 1.4.4 1.9 1.2.6 2.6-.4 4.5-.4s3.3 1 4.5.4c1-.5.8-1.3.4-1.9.8-.4 1.5-1.2 1.3-2.8-.3-2.8-2.5-4.9-2.9-6.2-.3-1 .1-2 .1-3.6C15.4 3.9 14.2 2 12 2z"/></svg>Linux</h3>
+      <p lang="en">x86_64, Ubuntu 22.04 or newer and equivalents. <code>tar -xzf</code>, then run <code>Pokemon Coop</code>.</p>
+      <p lang="fr">x86_64, Ubuntu 22.04 ou plus récent et équivalents. <code>tar -xzf</code>, puis lance <code>Pokemon Coop</code>.</p>
+      <a class="btn" href="https://github.com/coaxel2/coop-link-releases/releases?q=linux-&amp;expanded=true"><span lang="en">Linux versions</span><span lang="fr">Versions Linux</span></a>
+    </div>
+  </div>
+  <ol class="steps">
+    <li lang="en"><strong>Add your games</strong>Drop the game files you dumped from your own cartridges and cards into the launcher: single files, archives or a whole folder.</li>
+    <li lang="fr"><strong>Ajoute tes jeux</strong>Dépose dans le lanceur les fichiers de jeu copiés depuis tes propres cartouches : fichiers seuls, archives ou un dossier entier.</li>
+    <li lang="en"><strong>Host</strong>Create a game, click Host and send the room code to your friends.</li>
+    <li lang="fr"><strong>Héberge</strong>Crée une partie, clique sur Héberger et envoie le code du salon à tes amis.</li>
+    <li lang="en"><strong>Play together</strong>Your friends click Join and type the code. Up to 8 players, no port to open.</li>
+    <li lang="fr"><strong>Jouez ensemble</strong>Tes amis cliquent sur Rejoindre et tapent le code. Jusqu'à 8 joueurs, aucun port à ouvrir.</li>
+  </ol>
+</div></section>
+
+<section id="source" class="band"><div class="wrap">
+  <div class="section-head">
+    <h2><span lang="en">Open source, built on great emulators</span><span lang="fr">Open source, sur les épaules de grands émulateurs</span></h2>
+    <p class="lede" lang="en">Coop Link runs your games in its own forks of open source emulators, modified for multiplayer. Their code is public, under the license of each original project.</p>
+    <p class="lede" lang="fr">Coop Link fait tourner tes jeux dans ses propres versions d'émulateurs open source, modifiées pour le jeu à plusieurs. Leur code est public, sous la licence de chaque projet d'origine.</p>
+  </div>
+  <ul class="forks">
+    <li><a class="name" href="https://github.com/coaxel2/coop-link-ds"><span class="dot" style="background:var(--ds)"></span>Coop Link DS</a>
+      <p lang="en">Our fork of <a href="https://github.com/melonDS-emu/melonDS">melonDS</a> (GPL v3), based on the melonDS fork of <a href="https://github.com/ComicartOlie/melonDS-Project-PM">Project PM</a>.</p>
+      <p lang="fr">Notre version de <a href="https://github.com/melonDS-emu/melonDS">melonDS</a> (GPL v3), à partir de la version melonDS de <a href="https://github.com/ComicartOlie/melonDS-Project-PM">Project PM</a>.</p></li>
+    <li><a class="name" href="https://github.com/coaxel2/coop-link-gba"><span class="dot" style="background:var(--gba)"></span>Coop Link GBA</a>
+      <p lang="en">Our fork of <a href="https://github.com/mgba-emu/mgba">mGBA</a> (MPL 2.0), for the Game Boy, Game Boy Color and Game Boy Advance games.</p>
+      <p lang="fr">Notre version de <a href="https://github.com/mgba-emu/mgba">mGBA</a> (MPL 2.0), pour les jeux Game Boy, Game Boy Color et Game Boy Advance.</p></li>
+    <li><a class="name" href="https://github.com/coaxel2/coop-link-3ds"><span class="dot" style="background:var(--n3ds)"></span>Coop Link 3DS</a>
+      <p lang="en">Our fork of <a href="https://github.com/azahar-emu/azahar">Azahar</a> (GPL v2 or later), of the Citra lineage.</p>
+      <p lang="fr">Notre version d'<a href="https://github.com/azahar-emu/azahar">Azahar</a> (GPL v2 ou ultérieure), de la lignée de Citra.</p></li>
+    <li><a class="name" href="https://github.com/coaxel2/coop-link-roulette"><span class="dot" style="background:var(--gold)"></span>Coop Link Roulette</a>
+      <p lang="en">Our fork of the <a href="https://github.com/Ajarmar/universal-pokemon-randomizer-zx">Universal Pokemon Randomizer ZX</a> (GPL v3), which randomizes your games.</p>
+      <p lang="fr">Notre version de l'<a href="https://github.com/Ajarmar/universal-pokemon-randomizer-zx">Universal Pokemon Randomizer ZX</a> (GPL v3), qui randomise tes parties.</p></li>
+  </ul>
+  <p class="note" lang="en">Thanks to the authors of these projects, to Project PM, and to the ROM hacking and decompilation community (pret and others), whose documentation made the memory maps possible.</p>
+  <p class="note" lang="fr">Merci aux auteurs de ces projets, à Project PM, et à la communauté du ROM hacking et de la décompilation (pret et d'autres), dont la documentation a rendu possibles les cartes de la mémoire.</p>
+</div></section>
+
+<section id="faq"><div class="wrap"><div class="faq">
+  <h2 style="margin-bottom:32px"><span lang="en">Questions</span><span lang="fr">Questions</span></h2>
+  <details>
+    <summary><span lang="en">Where do I get the games?</span><span lang="fr">Où trouver les jeux ?</span></summary>
+    <p lang="en">From your own cartridges and game cards. Coop Link provides no game, no ROM, no BIOS, no firmware and no key, and links to none. Dumping the games you own is up to you and to the law of your country.</p>
+    <p lang="fr">Dans tes propres cartouches. Coop Link ne fournit aucun jeu, aucune ROM, aucun BIOS, aucun firmware ni aucune clé, et ne renvoie vers aucun. Copier les jeux que tu possèdes dépend de toi et de la loi de ton pays.</p>
+  </details>
+  <details>
+    <summary><span lang="en">Does it change my game files?</span><span lang="fr">Est-ce que ça modifie mes jeux ?</span></summary>
+    <p lang="en">No. The emulators read the game memory and draw your friends. Only the options you choose (randomizer, rebalancing, patches) make a modified copy for that game.</p>
+    <p lang="fr">Non. Les émulateurs lisent la mémoire du jeu et dessinent tes amis. Seules les options que tu choisis (randomisation, rééquilibrage, patchs) créent une copie modifiée pour cette partie.</p>
+  </details>
+  <details>
+    <summary><span lang="en">Do I need to open ports?</span><span lang="fr">Faut-il ouvrir des ports ?</span></summary>
+    <p lang="en">No. Players meet through a room code over a relay server.</p>
+    <p lang="fr">Non. Les joueurs se retrouvent par un code de salon, à travers un serveur relais.</p>
+  </details>
+  <details>
+    <summary><span lang="en">Can I play with a friend on another system?</span><span lang="fr">Puis-je jouer avec un ami sur un autre système ?</span></summary>
+    <p lang="en">Yes, Windows, macOS and Linux play together, as long as everyone has the same launcher version. Windows builds can arrive a few days after the others, so check the version number before you play.</p>
+    <p lang="fr">Oui, Windows, macOS et Linux jouent ensemble, du moment que tout le monde a la même version du lanceur. La version Windows peut arriver quelques jours après les autres : vérifie le numéro avant de jouer.</p>
+  </details>
+  <details>
+    <summary><span lang="en">Is it free?</span><span lang="fr">C'est gratuit ?</span></summary>
+    <p lang="en">Yes. It is a fan project, with no commercial use.</p>
+    <p lang="fr">Oui. C'est un projet de fan, sans usage commercial.</p>
+  </details>
+  <details>
+    <summary><span lang="en">Something is broken.</span><span lang="fr">Quelque chose ne marche pas.</span></summary>
+    <p lang="en"><a href="https://github.com/coaxel2/coop-link-releases/issues">Open an issue</a> with your system, the launcher version, the game and what happened. Never attach a ROM or a save.</p>
+    <p lang="fr"><a href="https://github.com/coaxel2/coop-link-releases/issues">Ouvre un ticket</a> avec ton système, la version du lanceur, le jeu et ce qui s'est passé. Ne joins jamais de ROM ni de sauvegarde.</p>
+  </details>
+</div></div></section>
+
+</main>
 
 <footer><div class="wrap">
-  <span>Coop Link · formerly Pokemon Co-op</span>
-  <span><a href="https://github.com/coaxel2/coop-link-releases">GitHub</a> · <a href="https://github.com/coaxel2/coop-link-releases/discussions">Discussions</a> · <a href="https://github.com/coaxel2/coop-link-releases/issues">Report a bug</a></span>
+  <p class="legal" lang="en"><strong>Fan project.</strong> Not affiliated with, endorsed by or connected to Nintendo, Game Freak, Creatures or The Pokemon Company. Pokemon is a trademark of its owners. No ROM, BIOS, firmware, encryption key or save file is included, linked or distributed. Use your own legally owned games.</p>
+  <p class="legal" lang="fr"><strong>Projet de fan.</strong> Sans lien avec Nintendo, Game Freak, Creatures ou The Pokémon Company, ni approuvé par eux. Pokémon est une marque de ses propriétaires. Aucune ROM, aucun BIOS, firmware, clé de chiffrement ni fichier de sauvegarde n'est inclus, lié ou distribué. Utilise tes propres jeux, acquis légalement.</p>
+  <div class="links">
+    <span>Coop Link</span>
+    <a href="https://github.com/coaxel2/coop-link-releases">GitHub</a>
+    <a href="https://github.com/coaxel2/coop-link-releases/discussions">Discussions</a>
+    <a href="https://github.com/coaxel2/coop-link-releases/issues"><span lang="en">Report a bug</span><span lang="fr">Signaler un bug</span></a>
+  </div>
 </div></footer>
+
+<script>
+(function () {
+  var d = document.documentElement;
+  var titles = {
+    en: 'Coop Link: the classic Pokemon games, together online',
+    fr: 'Coop Link : les Pokémon classiques, ensemble en ligne'
+  };
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  // Alternative texts follow the language.
+  var imgs = document.querySelectorAll('img[data-alt-fr]');
+  for (var i = 0; i < imgs.length; i++) imgs[i].setAttribute('data-alt-en', imgs[i].alt);
+  function applyLang(lang) {
+    d.lang = lang; d.setAttribute('data-lang', lang);
+    document.title = titles[lang];
+    for (var i = 0; i < imgs.length; i++) imgs[i].alt = imgs[i].getAttribute('data-alt-' + lang);
+    document.getElementById('theme').setAttribute('aria-label', lang === 'fr' ? 'Thème' : 'Theme');
+    document.getElementById('lang').setAttribute('aria-label', lang === 'fr' ? 'Read in English' : 'Lire en français');
+    applyThemeName();
+  }
+  document.getElementById('lang').addEventListener('click', function () {
+    var next = d.getAttribute('data-lang') === 'fr' ? 'en' : 'fr';
+    store('cl-lang', next); applyLang(next);
+  });
+
+  // Theme: automatic, light, dark.
+  var names = { auto: ['Auto', 'Auto'], light: ['Light', 'Clair'], dark: ['Dark', 'Sombre'] };
+  function currentTheme() { return d.getAttribute('data-theme') || 'auto'; }
+  function applyThemeName() {
+    document.getElementById('theme-name').textContent = names[currentTheme()][d.getAttribute('data-lang') === 'fr' ? 1 : 0];
+  }
+  document.getElementById('theme').addEventListener('click', function () {
+    var order = ['auto', 'light', 'dark'];
+    var next = order[(order.indexOf(currentTheme()) + 1) % 3];
+    if (next === 'auto') d.removeAttribute('data-theme'); else d.setAttribute('data-theme', next);
+    store('cl-theme', next);
+    applyThemeName();
+  });
+  applyLang(d.getAttribute('data-lang') === 'fr' ? 'fr' : 'en');
+
+  // The link cable between the two screens, drawn to their real positions.
+  var link = document.querySelector('.link'), svg = document.getElementById('cable');
+  var shots = document.querySelectorAll('.screen .glass');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function drawCable() {
+    var box = link.getBoundingClientRect();
+    var a = shots[0].getBoundingClientRect(), b = shots[1].getBoundingClientRect();
+    var w = box.width, h = box.height;
+    var ax = a.right - box.left, bx = b.left - box.left;
+    var y = a.top - box.top + a.height * 0.72;
+    var sag = Math.min(90, (bx - ax) * 0.9) + 30;
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    var p = 'M ' + (ax + 4) + ' ' + y + ' C ' + (ax + 40) + ' ' + (y + sag) + ', ' + (bx - 40) + ' ' + (y + sag) + ', ' + (bx - 4) + ' ' + y;
+    svg.innerHTML =
+      '<path id="cable-path" d="' + p + '"/>' +
+      '<rect class="plug" x="' + (ax - 2) + '" y="' + (y - 9) + '" width="12" height="18" rx="3"/>' +
+      '<rect class="plug" x="' + (bx - 10) + '" y="' + (y - 9) + '" width="12" height="18" rx="3"/>' +
+      (reduce ? '' : '<circle class="pulse" r="6"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear"><mpath href="#cable-path"/></animateMotion></circle>');
+  }
+  if (window.ResizeObserver) new ResizeObserver(drawCable).observe(link); else window.addEventListener('resize', drawCable);
+  drawCable();
+})();
+</script>
 </body>
 </html>
