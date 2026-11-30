@@ -23,12 +23,16 @@ English | [Français](README.fr.md) | [Website](https://coaxel2.github.io/coop-l
 
 A launcher (Windows, macOS Apple Silicon, Linux x86_64) that runs your own copies of the classic Pokemon games in modified emulators and connects up to 8 players in one room. Everybody plays their own save and their own story; the mods put the other players in your world and add the missing multiplayer features. Everything happens on the spot, in front of your friend: no Union Room, no Cable Club.
 
+All 28 games were checked with two players on the four features: see each other, trade, a real 1v1 battle and join.
+
 ## See each other
 
 Your friends walk on your map with their name above their head and their real movement. When a friend is elsewhere, a corner of the screen tells you so. On Sun, Moon, Ultra Sun and Ultra Moon, your friend shows up with their own 3D character.
 
 <p align="center"><img src="docs/img/see-3ds.png" width="640" alt="Pokemon X: the other player, labelled J1, next to the hero in town"></p>
 <p align="center"><img src="docs/img/see-ds.png" width="384" alt="Pokemon Black 2: the other player in the hero's bedroom"> <img src="docs/img/see-gameboy.png" width="440" alt="Red, Yellow and Gold: BETA next to the player"></p>
+<p align="center"><img src="docs/img/see-ds-more.png" width="512" alt="HeartGold / Platine : the other player in the bedroom"></p>
+<p align="center"><img src="docs/img/see-3ds-7g.png" width="560" alt="Pokemon Sun and Ultra Moon: your friend in 3D, labelled J1"></p>
 <p align="center"><i>Pokemon X (Coop Link 3DS), Black 2 (Coop Link DS), Red, Yellow and Gold (Coop Link GBA)</i></p>
 
 ## Trade
@@ -37,6 +41,7 @@ Face a friend, press **A**, pick **Trade**. Your friend gets the request, each o
 
 <p align="center"><img src="docs/img/trade-gameboy.png" width="656" alt="Pokemon Crystal: ALPHA wants to trade with you on one side, you give PIKA level 60 and receive PIKA level 22 on the other"></p>
 <p align="center"><img src="docs/img/trade-ds.png" width="384" alt="Pokemon Black 2: you give RATTATA and receive ROUCOOL"></p>
+<p align="center"><img src="docs/img/menu-a-ds.png" width="384" alt="The A menu in front of a friend: Trade, Battle, Greet, Cancel"></p>
 
 ## Real 1v1 battles
 
@@ -45,12 +50,17 @@ Face a friend, press **A**, pick **Battle**. Both games play the same battle, ea
 <p align="center"><img src="docs/img/battle-ds.png" width="700" alt="Pokemon Black 2 on both players' DS: the same battle starts on each side"></p>
 <p align="center"><img src="docs/img/battle-gba.png" width="488" alt="Pokemon Emerald: each player sends out PIKA in the same battle"> <img src="docs/img/battle-end.png" width="328" alt="Pokemon Crystal after the battle: won against BETA on one side, lost against ALPHA on the other"></p>
 <p align="center"><img src="docs/img/battle-3ds.png" width="400" alt="Pokemon Alpha Sapphire: PIKA faces Blastoise, the Fight button on the touch screen"></p>
+<p align="center"><img src="docs/img/battle-ds-menu.png" width="250" alt="Pokemon Black 2: choosing a move in the shared battle"> <img src="docs/img/battle-end-ds.png" width="330" alt="Pokemon Black 2: the result, back on the map"></p>
+<p align="center"><img src="docs/img/battle-ds-platine.png" width="600" alt="Pokemon Platinum on both DS: the same battle on each side"></p>
+<p align="center"><img src="docs/img/battle-3ds-7g.png" width="560" alt="3DS Sun and Ultra Moon: the battle request, then the result"></p>
 
 ## Join a friend, greet, change your look
 
 Hold **L** and **R**: the co-op panel opens over the game. **Join** takes you next to a friend, even in another town, as long as you have already been there (still experimental on the Game Boy games). **Greet** shows an emotion bubble, and on the Game Boy Advance games and Black 2 and White 2, **Gender** and **Outfit** change how your hero looks.
 
 <p align="center"><img src="docs/img/join.gif" width="360" alt="Pokemon Crystal: BETA is elsewhere, the co-op panel offers to join BETA, and the player arrives next to him"> <img src="docs/img/panel-gba.png" width="434" alt="The co-op panel in Pokemon Emerald: gender, outfit, join, greet"></p>
+<p align="center"><img src="docs/img/join-ds.png" width="720" alt="Pokemon Black 2: outside, the join panel, then next to the friend"></p>
+<p align="center"><img src="docs/img/join-3ds-6g.png" width="640" alt="Pokemon Y: the friend, the join panel, a battle result"></p>
 
 ## And also
 

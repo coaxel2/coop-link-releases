@@ -23,12 +23,16 @@
 
 Un lanceur (Windows, macOS Apple Silicon, Linux x86_64) qui fait tourner tes propres copies des Pokémon classiques dans des émulateurs modifiés et relie jusqu'à 8 joueurs dans un même salon. Chacun joue sa propre sauvegarde et sa propre histoire ; les mods placent les autres joueurs dans ton monde et ajoutent les fonctions multijoueur qui manquent. Tout se passe sur place, devant ton ami : pas de Salle Union, pas de Club Câble.
 
+Les 28 jeux ont été vérifiés à deux joueurs sur les quatre fonctions : se voir, échanger, un vrai combat 1 contre 1 et rejoindre.
+
 ## Se voir
 
 Tes amis marchent sur ta carte, avec leur nom au-dessus de la tête et leurs vrais mouvements. Quand un ami est ailleurs, un coin de l'écran te le signale. Sur Soleil, Lune, Ultra-Soleil et Ultra-Lune, ton ami apparaît avec son vrai personnage en 3D.
 
 <p align="center"><img src="docs/img/see-3ds.png" width="640" alt="Pokémon X : l'autre joueur, nommé J1, à côté du héros en ville"></p>
 <p align="center"><img src="docs/img/see-ds.png" width="384" alt="Pokémon Noire 2 : l'autre joueur dans la chambre du héros"> <img src="docs/img/see-gameboy.png" width="440" alt="Rouge, Jaune et Or : BETA à côté du joueur"></p>
+<p align="center"><img src="docs/img/see-ds-more.png" width="512" alt="HeartGold / Platine : l'autre joueur dans la chambre"></p>
+<p align="center"><img src="docs/img/see-3ds-7g.png" width="560" alt="Pokémon Soleil et Ultra-Lune : ton ami en 3D, nommé J1"></p>
 <p align="center"><i>Pokémon X (Coop Link 3DS), Noire 2 (Coop Link DS), Rouge, Jaune et Or (Coop Link GBA)</i></p>
 
 ## Échanger
@@ -37,6 +41,7 @@ Face à un ami, **A** puis **Échanger**. Ton ami reçoit la demande, chacun cho
 
 <p align="center"><img src="docs/img/trade-gameboy.png" width="656" alt="Pokémon Cristal : d'un côté ALPHA veut faire un échange avec toi, de l'autre tu donnes PIKA N.60 et tu reçois PIKA N.22"></p>
 <p align="center"><img src="docs/img/trade-ds.png" width="384" alt="Pokémon Noire 2 : tu donnes RATTATA et tu reçois ROUCOOL"></p>
+<p align="center"><img src="docs/img/menu-a-ds.png" width="384" alt="Le menu A devant un ami : Échanger, Combattre, Saluer, Annuler"></p>
 
 ## De vrais combats 1 contre 1
 
@@ -45,12 +50,17 @@ Face à un ami, **A** puis **Combattre**. Les deux jeux jouent le même combat, 
 <p align="center"><img src="docs/img/battle-ds.png" width="700" alt="Pokémon Noire 2 sur la DS des deux joueurs : le même combat commence de chaque côté"></p>
 <p align="center"><img src="docs/img/battle-gba.png" width="488" alt="Pokémon Émeraude : chaque joueur envoie PIKA dans le même combat"> <img src="docs/img/battle-end.png" width="328" alt="Pokémon Cristal après le combat : gagné contre BETA d'un côté, perdu contre ALPHA de l'autre"></p>
 <p align="center"><img src="docs/img/battle-3ds.png" width="400" alt="Pokémon Saphir Alpha : PIKA face à Tortank, le bouton Attaque sur l'écran tactile"></p>
+<p align="center"><img src="docs/img/battle-ds-menu.png" width="250" alt="Pokémon Noire 2 : choisir une attaque dans le combat partagé"> <img src="docs/img/battle-end-ds.png" width="330" alt="Pokémon Noire 2 : le résultat, de retour sur la carte"></p>
+<p align="center"><img src="docs/img/battle-ds-platine.png" width="600" alt="Pokémon Platine sur les deux DS : le même combat de chaque côté"></p>
+<p align="center"><img src="docs/img/battle-3ds-7g.png" width="560" alt="Soleil et Ultra-Lune sur 3DS : la demande de combat, puis le résultat"></p>
 
 ## Rejoindre un ami, saluer, changer d'allure
 
 Maintiens **L** et **R** : le panneau co-op s'ouvre par-dessus le jeu. **Rejoindre** t'emmène à côté d'un ami, même dans une autre ville, du moment que tu y es déjà allé (encore expérimental sur les jeux Game Boy). **Saluer** affiche une bulle au-dessus de ta tête, et sur les jeux Game Boy Advance, Noire 2 et Blanche 2, **Sexe** et **Tenue** changent l'allure de ton héros.
 
 <p align="center"><img src="docs/img/join.gif" width="360" alt="Pokémon Cristal : BETA est ailleurs, le panneau co-op propose de rejoindre BETA, et le joueur arrive à côté de lui"> <img src="docs/img/panel-gba.png" width="434" alt="Le panneau co-op dans Pokémon Émeraude : sexe, tenue, rejoindre, saluer"></p>
+<p align="center"><img src="docs/img/join-ds.png" width="720" alt="Pokémon Noire 2 : dehors, le panneau rejoindre, puis à côté de l'ami"></p>
+<p align="center"><img src="docs/img/join-3ds-6g.png" width="640" alt="Pokémon Y : l'ami, le panneau rejoindre, un résultat de combat"></p>
 
 ## Et aussi
 
