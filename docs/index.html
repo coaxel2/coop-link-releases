@@ -118,10 +118,17 @@
   .screen figcaption { margin-top: 14px; font-size: 16px; color: var(--muted); }
   .tag { font-family: "Silkscreen", monospace; font-size: 13px; letter-spacing: .02em; background: var(--navy); color: #f2efe6; border: 2px solid var(--gold); padding: 2px 8px; border-radius: 3px; margin-right: 8px; white-space: nowrap; }
   .cable { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
-  .cable path { fill: none; stroke: var(--cable); stroke-width: 7; stroke-linecap: round; }
-  .cable .plug { fill: var(--cable); }
-  .cable .pulse { fill: var(--gold); }
-  @media (prefers-reduced-motion: reduce) { .cable .pulse { display: none; } }
+  .cable .cord-out { fill: none; stroke: var(--shadow); stroke-width: 13; stroke-linecap: round; }
+  .cable .cord { fill: none; stroke: var(--cable); stroke-width: 8; stroke-linecap: round; }
+  .cable .cord-hi { fill: none; stroke: #fff; stroke-opacity: .28; stroke-width: 2; stroke-linecap: round; }
+  .cable .plug { fill: var(--navy); stroke: var(--gold); stroke-width: 2.5; shape-rendering: crispEdges; }
+  .cable .pin { fill: var(--gold); shape-rendering: crispEdges; }
+  .cable .boot { fill: var(--cable); stroke: var(--shadow); stroke-width: 2.5; shape-rendering: crispEdges; }
+  .cable .pulse { fill: var(--gold); stroke: var(--navy); stroke-width: 2; shape-rendering: crispEdges; }
+  .cable .badge rect { fill: var(--navy); stroke: var(--gold); stroke-width: 2.5; shape-rendering: crispEdges; }
+  .cable .badge text { fill: #f2efe6; font-family: "Silkscreen", monospace; font-size: 12px; letter-spacing: .04em; }
+  .cable .badge .led { fill: #3ecf6b; }
+  @media (prefers-reduced-motion: reduce) { .cable .pulse, .cable .blink { display: none; } }
 
   /* Sections */
   section { padding: 88px 0; }
@@ -645,16 +652,43 @@
     var box = link.getBoundingClientRect();
     var a = shots[0].getBoundingClientRect(), b = shots[1].getBoundingClientRect();
     var w = box.width, h = box.height;
-    var ax = a.right - box.left, bx = b.left - box.left;
-    var y = a.top - box.top + a.height * 0.72;
-    var sag = Math.min(90, (bx - ax) * 0.9) + 30;
+    var ax = a.right - box.left, bx = b.left - box.left, gap = bx - ax;
+    var y = Math.round(a.top - box.top + a.height * 0.62);
+    // The bottom of the U: under the captions when there is room for the INTERNET badge, else a short loop.
+    var low = gap >= 110 ? Math.round(a.bottom - box.top + 78) : Math.round(y + Math.max(46, gap * 1.4));
+    // A Game Link plug in each screen's side: the navy and gold of the co-op panel, a sleeve, then the cord.
+    var pw = gap > 70 ? 18 : 12, ph = 22, bw = gap > 70 ? 9 : 6;
+    var x0 = ax + pw + bw, x1 = bx - pw - bw;
+    var mx = (x0 + x1) / 2, half = (x1 - x0) / 2;
+    // Out of each plug level, down in a round bend, flat along the bottom: a cord that hangs.
+    var p = 'M ' + x0 + ' ' + y + ' C ' + (x0 + half * 0.9) + ' ' + y + ', ' + (mx - half * 0.9) + ' ' + low + ', ' + mx + ' ' + low +
+            ' C ' + (mx + half * 0.9) + ' ' + low + ', ' + (x1 - half * 0.9) + ' ' + y + ', ' + x1 + ' ' + y;
+    function plug(x, dir) {
+      var px = dir > 0 ? x - 3 : x - pw + 3, bx2 = dir > 0 ? x + pw - 3 : x - pw - bw + 3;
+      return '<rect class="plug" x="' + px + '" y="' + (y - ph / 2) + '" width="' + pw + '" height="' + ph + '" rx="2"/>' +
+        '<rect class="pin" x="' + (px + pw / 2 - 2) + '" y="' + (y - 6) + '" width="4" height="4"/>' +
+        '<rect class="pin" x="' + (px + pw / 2 - 2) + '" y="' + (y + 2) + '" width="4" height="4"/>' +
+        '<rect class="boot" x="' + bx2 + '" y="' + (y - 7) + '" width="' + bw + '" height="14" rx="1"/>';
+    }
+    var packets = '';
+    if (!reduce) {
+      for (var i = 0; i < 4; i++) {
+        var back = i % 2 === 1;
+        packets += '<rect class="pulse" x="-5" y="-5" width="10" height="10"><animateMotion dur="2.6s" begin="' + (i * 0.65) + 's" repeatCount="indefinite" keyPoints="' + (back ? '1;0' : '0;1') + '" keyTimes="0;1" calcMode="linear"><mpath href="#cable-path"/></animateMotion></rect>';
+      }
+    }
+    var badge = '';
+    if (gap >= 110) {
+      var my = low, bwid = Math.min(104, gap - 12);
+      badge = '<g class="badge"><rect x="' + (mx - bwid / 2) + '" y="' + (my - 14) + '" width="' + bwid + '" height="28" rx="3"/>' +
+        '<rect class="led" x="' + (mx - bwid / 2 + 10) + '" y="' + (my - 4) + '" width="8" height="8">' +
+        (reduce ? '' : '<animate class="blink" attributeName="opacity" values="1;.25;1" dur="1.3s" repeatCount="indefinite"/>') + '</rect>' +
+        '<text x="' + (mx + 7) + '" y="' + (my + 5) + '" text-anchor="middle">INTERNET</text></g>';
+    }
     svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-    var p = 'M ' + (ax + 4) + ' ' + y + ' C ' + (ax + 40) + ' ' + (y + sag) + ', ' + (bx - 40) + ' ' + (y + sag) + ', ' + (bx - 4) + ' ' + y;
     svg.innerHTML =
-      '<path id="cable-path" d="' + p + '"/>' +
-      '<rect class="plug" x="' + (ax - 2) + '" y="' + (y - 9) + '" width="12" height="18" rx="3"/>' +
-      '<rect class="plug" x="' + (bx - 10) + '" y="' + (y - 9) + '" width="12" height="18" rx="3"/>' +
-      (reduce ? '' : '<circle class="pulse" r="6"><animateMotion dur="2.4s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear"><mpath href="#cable-path"/></animateMotion></circle>');
+      '<path class="cord-out" d="' + p + '"/><path id="cable-path" class="cord" d="' + p + '"/><path class="cord-hi" d="' + p + '"/>' +
+      packets + plug(ax, 1) + plug(bx, -1) + badge;
   }
   if (window.ResizeObserver) new ResizeObserver(drawCable).observe(link); else window.addEventListener('resize', drawCable);
   drawCable();
