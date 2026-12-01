@@ -102,9 +102,9 @@ Remarques :
 - Tout le monde dans un salon doit avoir la **même version du lanceur**. La version Windows est publiée après celles de macOS et de Linux et peut rester en retard un moment : vérifie le numéro avant de jouer.
 - Développé et testé avec des dumps européens (français) pour les jeux Game Boy et GBA. D'autres langues ou régions peuvent ne pas marcher.
 
-### Pokémon Donjon Mystère (début de prise en charge)
+### Pokémon Donjon Mystère
 
-Équipe de Secours Rouge et Bleue, Explorateurs du Temps, de l'Ombre et du Ciel, Les Portes de l'Infini et Méga Donjon Mystère : on voit ses amis dans les donjons, et tous ceux d'un même donjon ont les mêmes étages. Pas d'échange ni de combat dans ces jeux. En cours, moins testé que les jeux classiques : voir ton ami au village des deux jeux 3DS ne marche pas encore.
+Équipe de Secours Rouge et Bleue, Explorateurs du Temps, de l'Ombre et du Ciel, Les Portes de l'Infini et Méga Donjon Mystère : vous vous voyez tout le temps, en ville comme dans les donjons, avec le partenaire de ton ami dans les donjons, et tous ceux d'un même donjon ont les mêmes étages. Un ennemi mis K.O. par l'un tombe aussi chez l'autre, et l'expérience va aux deux équipes, même à celle qui n'était pas dans le combat : on avance deux fois plus vite. Personne n'attend personne : pendant que l'un se bat, l'autre continue d'avancer. Pas d'échange ni de combat entre joueurs dans ces jeux.
 
 <p align="center"><img src="docs/img/pmd-explorers.png" width="560" alt="Explorateurs du Ciel : l'hôte et l'invité au même étage du donjon"> <img src="docs/img/pmd-red.png" width="260" alt="Équipe de Secours Rouge : le Salamèche de l'ami, nommé J1, dans la base"></p>
 

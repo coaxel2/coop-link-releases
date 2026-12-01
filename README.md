@@ -102,9 +102,9 @@ Notes:
 - Everybody in a room must run the **same launcher version**. The Windows build is published after the macOS and Linux ones and can lag behind for a while, so check the version number before you play.
 - Developed and tested with European (French) dumps of the Game Boy and GBA games. Other languages and regions may not work.
 
-### Pokemon Mystery Dungeon (early support)
+### Pokemon Mystery Dungeon
 
-Red and Blue Rescue Team, Explorers of Time / Darkness / Sky, Gates to Infinity and Super Mystery Dungeon: you see your friends in the dungeons, and everyone in the same dungeon gets the same floors. No trading or battling in these games. Work in progress, less tested than the classic games: seeing your friend in the village of the two 3DS games does not work yet.
+Red and Blue Rescue Team, Explorers of Time / Darkness / Sky, Gates to Infinity and Super Mystery Dungeon: you see each other all the time, in town and in the dungeons, with your friend's partner in the dungeons, and everyone in the same dungeon gets the same floors. An enemy knocked out by one player falls for the other too, and the experience goes to both teams, even the one that was not in the fight: you progress twice as fast. Nobody waits for anybody: while one fights, the other keeps exploring. No trading or battling between players in these games.
 
 <p align="center"><img src="docs/img/pmd-explorers.png" width="560" alt="Explorers of Sky: host and guest on the same dungeon floor"> <img src="docs/img/pmd-red.png" width="260" alt="Red Rescue Team: the friend's Charmander, labelled J1, in the base"></p>
 
