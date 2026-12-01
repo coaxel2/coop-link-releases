@@ -56,7 +56,7 @@ Face a friend, press **A**, pick **Battle**. Both games play the same battle, ea
 
 ## Join a friend, greet, change your look
 
-Hold **L** and **R**: the co-op panel opens over the game. **Join** takes you next to a friend, even in another town, as long as you have already been there (still experimental on the Game Boy games). **Greet** shows an emotion bubble, and on the Game Boy Advance games and Black 2 and White 2, **Gender** and **Outfit** change how your hero looks.
+Hold **L** and **R**: the co-op panel opens over the game. **Join** takes you next to a friend, even in another town, as long as you have already been there. **Greet** shows an emotion bubble, and on the Game Boy Advance games and Black 2 and White 2, **Gender** and **Outfit** change how your hero looks.
 
 <p align="center"><img src="docs/img/join.gif" width="360" alt="Pokemon Crystal: BETA is elsewhere, the co-op panel offers to join BETA, and the player arrives next to him"> <img src="docs/img/panel-gba.png" width="434" alt="The co-op panel in Pokemon Emerald: gender, outfit, join, greet"></p>
 <p align="center"><img src="docs/img/join-ds.png" width="720" alt="Pokemon Black 2: outside, the join panel, then next to the friend"></p>
@@ -88,7 +88,7 @@ Add your games once. Each game shows what it can do with friends, each game you 
 
 | Generation | Games | Emulator | See each other | Trade | Real 1v1 battle | Join a friend |
 |---|---|---|:-:|:-:|:-:|:-:|
-| 1 and 2 (Game Boy) | Red, Blue, Yellow, Gold, Silver, Crystal | Coop Link GBA | yes | yes | yes | experimental |
+| 1 and 2 (Game Boy) | Red, Blue, Yellow, Gold, Silver, Crystal | Coop Link GBA | yes | yes | yes | yes |
 | 3 (GBA) | Ruby, Sapphire, Emerald, FireRed, LeafGreen | Coop Link GBA | yes | yes | yes | yes |
 | 4 (DS) | Diamond, Pearl, Platinum, HeartGold, SoulSilver | Coop Link DS | yes | yes | yes | yes |
 | 5 (DS) | Black, White, Black 2, White 2 | Coop Link DS | yes | yes | yes | yes |

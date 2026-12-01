@@ -56,7 +56,7 @@ Face à un ami, **A** puis **Combattre**. Les deux jeux jouent le même combat, 
 
 ## Rejoindre un ami, saluer, changer d'allure
 
-Maintiens **L** et **R** : le panneau co-op s'ouvre par-dessus le jeu. **Rejoindre** t'emmène à côté d'un ami, même dans une autre ville, du moment que tu y es déjà allé (encore expérimental sur les jeux Game Boy). **Saluer** affiche une bulle au-dessus de ta tête, et sur les jeux Game Boy Advance, Noire 2 et Blanche 2, **Sexe** et **Tenue** changent l'allure de ton héros.
+Maintiens **L** et **R** : le panneau co-op s'ouvre par-dessus le jeu. **Rejoindre** t'emmène à côté d'un ami, même dans une autre ville, du moment que tu y es déjà allé. **Saluer** affiche une bulle au-dessus de ta tête, et sur les jeux Game Boy Advance, Noire 2 et Blanche 2, **Sexe** et **Tenue** changent l'allure de ton héros.
 
 <p align="center"><img src="docs/img/join.gif" width="360" alt="Pokémon Cristal : BETA est ailleurs, le panneau co-op propose de rejoindre BETA, et le joueur arrive à côté de lui"> <img src="docs/img/panel-gba.png" width="434" alt="Le panneau co-op dans Pokémon Émeraude : sexe, tenue, rejoindre, saluer"></p>
 <p align="center"><img src="docs/img/join-ds.png" width="720" alt="Pokémon Noire 2 : dehors, le panneau rejoindre, puis à côté de l'ami"></p>
@@ -88,7 +88,7 @@ Ajoute tes jeux une fois. Chaque jeu montre ce qu'il permet à plusieurs, chaque
 
 | Génération | Jeux | Émulateur | Se voir | Échanger | Vrai combat 1v1 | Rejoindre |
 |---|---|---|:-:|:-:|:-:|:-:|
-| 1 et 2 (Game Boy) | Rouge, Bleu, Jaune, Or, Argent, Cristal | Coop Link GBA | oui | oui | oui | expérimental |
+| 1 et 2 (Game Boy) | Rouge, Bleu, Jaune, Or, Argent, Cristal | Coop Link GBA | oui | oui | oui | oui |
 | 3 (GBA) | Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille | Coop Link GBA | oui | oui | oui | oui |
 | 4 (DS) | Diamant, Perle, Platine, HeartGold, SoulSilver | Coop Link DS | oui | oui | oui | oui |
 | 5 (DS) | Noire, Blanche, Noire 2, Blanche 2 | Coop Link DS | oui | oui | oui | oui |
