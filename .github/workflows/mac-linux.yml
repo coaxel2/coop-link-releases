@@ -140,7 +140,12 @@ jobs:
             libzip-dev zipcmp zipmerge ziptool libepoxy-dev liblua5.4-dev libpng-dev libsqlite3-dev libelf-dev \
             xdelta3 libarchive-tools
           pip install -q aqtinstall
-          aqt install-qt linux desktop 6.8.3 linux_gcc_64 -m qtmultimedia -O "$RUNNER_TEMP/qt"
+          # Le 1er décembre 2026, un miroir de Qt ne répondait plus et aqt a abandonné : trois essais.
+          for essai in 1 2 3; do
+            aqt install-qt linux desktop 6.8.3 linux_gcc_64 -m qtmultimedia -O "$RUNNER_TEMP/qt" && break
+            [ "$essai" = 3 ] && exit 1
+            echo "Téléchargement de Qt raté (essai $essai), nouvel essai dans 30 s"; sleep 30
+          done
           echo "QT6=$RUNNER_TEMP/qt/6.8.3/gcc_64" >> "$GITHUB_ENV"
       - name: Cache de compilation
         if: steps.exists.outputs.yes != '1'
