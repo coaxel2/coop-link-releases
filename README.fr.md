@@ -27,7 +27,7 @@ Les 28 jeux ont été vérifiés à deux joueurs sur les quatre fonctions : se v
 
 ## Se voir
 
-Tes amis marchent sur ta carte, avec leur nom au-dessus de la tête et leurs vrais mouvements. Quand un ami est ailleurs, un coin de l'écran te le signale. Sur Soleil, Lune, Ultra-Soleil et Ultra-Lune, ton ami apparaît avec son vrai personnage en 3D.
+Tes amis marchent sur ta carte, avec leur nom au-dessus de la tête et leurs vrais mouvements. Quand un ami est ailleurs, un coin de l'écran te le signale. Sur les huit jeux 3DS (X, Y, Rubis Oméga, Saphir Alpha, Soleil, Lune, Ultra-Soleil et Ultra-Lune), ton ami apparaît avec son vrai personnage en 3D, garçon ou fille, avec sa tenue.
 
 <p align="center"><img src="docs/img/see-3ds.png" width="640" alt="Pokémon X : l'autre joueur, nommé J1, à côté du héros en ville"></p>
 <p align="center"><img src="docs/img/see-ds.png" width="384" alt="Pokémon Noire 2 : l'autre joueur dans la chambre du héros"> <img src="docs/img/see-gameboy.png" width="440" alt="Rouge, Jaune et Or : BETA à côté du joueur"></p>
@@ -45,7 +45,7 @@ Face à un ami, **A** puis **Échanger**. Ton ami reçoit la demande, chacun cho
 
 ## De vrais combats 1 contre 1
 
-Face à un ami, **A** puis **Combattre**. Les deux jeux jouent le même combat, chacun choisit ses attaques et ses remplaçants, et les deux écrans donnent le même gagnant. Rien n'en reste après : pas d'expérience, ton équipe, ton argent et tes objets reviennent comme avant, pas de retour au Centre Pokémon. **FUITE** abandonne le combat sur DS et 3DS. Sur les 28 jeux.
+Face à un ami, **A** puis **Combattre**. Les deux jeux jouent le même combat, chacun choisit ses attaques et ses remplaçants, et les deux écrans donnent le même gagnant. Rien n'en reste après : pas d'expérience, ton équipe, ton argent et tes objets reviennent comme avant, pas de retour au Centre Pokémon. **FUITE** abandonne le combat sur DS et 3DS. Sur 3DS, le combat s'annonce avec le nom de ton ami. Sur les 28 jeux.
 
 <p align="center"><img src="docs/img/battle-ds.png" width="700" alt="Pokémon Noire 2 sur la DS des deux joueurs : le même combat commence de chaque côté"></p>
 <p align="center"><img src="docs/img/battle-gba.png" width="488" alt="Pokémon Émeraude : chaque joueur envoie PIKA dans le même combat"> <img src="docs/img/battle-end.png" width="328" alt="Pokémon Cristal après le combat : gagné contre BETA d'un côté, perdu contre ALPHA de l'autre"></p>
@@ -65,7 +65,7 @@ Maintiens **L** et **R** : le panneau co-op s'ouvre par-dessus le jeu. **Rejoind
 ## Et aussi
 
 - **Les nouvelles des autres** : un bandeau te prévient quand un ami attrape un Pokémon (chromatiques compris), quand l'un évolue ou éclôt, et quand il gagne un badge.
-- **Mods ajoutables en cours de partie** : Nuzlocke à plusieurs (Soul Link), niveau plafond, roulette, blackjack.
+- **Mods ajoutables en cours de partie** : Nuzlocke à plusieurs (Soul Link, un combat perdu contre ton ami ne compte pas comme un K.O.), niveau plafond (sur 3DS, il s'applique à la fin d'un combat), roulette, blackjack. Soul Link et le niveau plafond ont été vérifiés en jeu sur plusieurs jeux, de la Game Boy Advance à la 3DS.
 - **La même partie randomisée** : randomise ou rééquilibre une partie, puis envoie le code de partie à ton ami pour qu'il ait exactement le même jeu.
 - **Des combats qui tiennent** : si la connexion au relais tombe pendant un combat, le jeu se reconnecte et le combat reprend.
 
@@ -92,19 +92,19 @@ Ajoute tes jeux une fois. Chaque jeu montre ce qu'il permet à plusieurs, chaque
 | 3 (GBA) | Rubis, Saphir, Émeraude, Rouge Feu, Vert Feuille | Coop Link GBA | oui | oui | oui | oui |
 | 4 (DS) | Diamant, Perle, Platine, HeartGold, SoulSilver | Coop Link DS | oui | oui | oui | oui |
 | 5 (DS) | Noire, Blanche, Noire 2, Blanche 2 | Coop Link DS | oui | oui | oui | oui |
-| 6 (3DS) | X, Y, Rubis Oméga, Saphir Alpha | Coop Link 3DS | oui | oui | oui | oui |
+| 6 (3DS) | X, Y, Rubis Oméga, Saphir Alpha | Coop Link 3DS | oui, avec le vrai modèle 3D de l'ami | oui | oui | oui |
 | 7 (3DS) | Soleil, Lune, Ultra-Soleil, Ultra-Lune | Coop Link 3DS | oui, avec le vrai modèle 3D de l'ami | oui | oui | oui |
 
 Remarques :
 
 - Un vrai 1 contre 1 demande deux jeux de la même famille : par exemple Noire avec Blanche, Noire 2 avec Blanche 2, Soleil avec Lune, Ultra-Soleil avec Ultra-Lune. Entre familles différentes, le combat est l'équipe de l'autre menée par le jeu.
 - Des jeux de générations différentes peuvent partager un salon, mais n'interagissent qu'avec ceux qu'ils peuvent : l'échange se fait entre la même génération.
-- Tout le monde dans un salon doit avoir la **même version du lanceur**. Les versions Windows peuvent arriver quelques jours après celles de macOS et de Linux : vérifie le numéro avant de jouer.
+- Tout le monde dans un salon doit avoir la **même version du lanceur**. La version Windows est publiée après celles de macOS et de Linux et peut rester en retard un moment : vérifie le numéro avant de jouer.
 - Développé et testé avec des dumps européens (français) pour les jeux Game Boy et GBA. D'autres langues ou régions peuvent ne pas marcher.
 
 ### Pokémon Donjon Mystère (début de prise en charge)
 
-Équipe de Secours Rouge et Bleue, Explorateurs du Temps, de l'Ombre et du Ciel, Les Portes de l'Infini et Méga Donjon Mystère : on voit ses amis dans les donjons, et tous ceux d'un même donjon ont les mêmes étages. Pas d'échange ni de combat dans ces jeux. Cette partie est en pause : l'ami au village des deux jeux 3DS n'a jamais été vu fonctionner.
+Équipe de Secours Rouge et Bleue, Explorateurs du Temps, de l'Ombre et du Ciel, Les Portes de l'Infini et Méga Donjon Mystère : on voit ses amis dans les donjons, et tous ceux d'un même donjon ont les mêmes étages. Pas d'échange ni de combat dans ces jeux. En cours, moins testé que les jeux classiques : voir ton ami au village des deux jeux 3DS ne marche pas encore.
 
 <p align="center"><img src="docs/img/pmd-explorers.png" width="560" alt="Explorateurs du Ciel : l'hôte et l'invité au même étage du donjon"> <img src="docs/img/pmd-red.png" width="260" alt="Équipe de Secours Rouge : le Salamèche de l'ami, nommé J1, dans la base"></p>
 

@@ -27,7 +27,7 @@ All 28 games were checked with two players on the four features: see each other,
 
 ## See each other
 
-Your friends walk on your map with their name above their head and their real movement. When a friend is elsewhere, a corner of the screen tells you so. On Sun, Moon, Ultra Sun and Ultra Moon, your friend shows up with their own 3D character.
+Your friends walk on your map with their name above their head and their real movement. When a friend is elsewhere, a corner of the screen tells you so. On all eight 3DS games (X, Y, Omega Ruby, Alpha Sapphire, Sun, Moon, Ultra Sun and Ultra Moon), your friend shows up with their own 3D character, boy or girl, with their outfit.
 
 <p align="center"><img src="docs/img/see-3ds.png" width="640" alt="Pokemon X: the other player, labelled J1, next to the hero in town"></p>
 <p align="center"><img src="docs/img/see-ds.png" width="384" alt="Pokemon Black 2: the other player in the hero's bedroom"> <img src="docs/img/see-gameboy.png" width="440" alt="Red, Yellow and Gold: BETA next to the player"></p>
@@ -45,7 +45,7 @@ Face a friend, press **A**, pick **Trade**. Your friend gets the request, each o
 
 ## Real 1v1 battles
 
-Face a friend, press **A**, pick **Battle**. Both games play the same battle, each player chooses their own moves and switches, and both screens show the same winner. Nothing is kept afterwards: no experience, your team, money and items come back as before, no trip to the Pokemon Center. **Run** gives up the battle on DS and 3DS. On all 28 games.
+Face a friend, press **A**, pick **Battle**. Both games play the same battle, each player chooses their own moves and switches, and both screens show the same winner. Nothing is kept afterwards: no experience, your team, money and items come back as before, no trip to the Pokemon Center. **Run** gives up the battle on DS and 3DS. On 3DS the battle is announced with your friend's name. On all 28 games.
 
 <p align="center"><img src="docs/img/battle-ds.png" width="700" alt="Pokemon Black 2 on both players' DS: the same battle starts on each side"></p>
 <p align="center"><img src="docs/img/battle-gba.png" width="488" alt="Pokemon Emerald: each player sends out PIKA in the same battle"> <img src="docs/img/battle-end.png" width="328" alt="Pokemon Crystal after the battle: won against BETA on one side, lost against ALPHA on the other"></p>
@@ -65,7 +65,7 @@ Hold **L** and **R**: the co-op panel opens over the game. **Join** takes you ne
 ## And also
 
 - **News from the others**: a banner tells you when a friend catches a Pokemon (shinies included), when one evolves or hatches, and when they earn a badge.
-- **Mods you can add to a game**: two-player Nuzlocke (Soul Link), level cap, roulette, blackjack.
+- **Mods you can add to a game**: two-player Nuzlocke (Soul Link, a battle lost against your friend does not count as a faint), level cap (on 3DS it applies at the end of a battle), roulette, blackjack. Soul Link and the level cap were checked in game on several games from Game Boy Advance to 3DS.
 - **Same randomized game**: randomize or rebalance a game, then send the game code to your friend for exactly the same game on their side.
 - **Battles that hold on**: if the connection to the relay drops during a battle, the game reconnects and the battle goes on.
 
@@ -92,19 +92,19 @@ Add your games once. Each game shows what it can do with friends, each game you 
 | 3 (GBA) | Ruby, Sapphire, Emerald, FireRed, LeafGreen | Coop Link GBA | yes | yes | yes | yes |
 | 4 (DS) | Diamond, Pearl, Platinum, HeartGold, SoulSilver | Coop Link DS | yes | yes | yes | yes |
 | 5 (DS) | Black, White, Black 2, White 2 | Coop Link DS | yes | yes | yes | yes |
-| 6 (3DS) | X, Y, Omega Ruby, Alpha Sapphire | Coop Link 3DS | yes | yes | yes | yes |
+| 6 (3DS) | X, Y, Omega Ruby, Alpha Sapphire | Coop Link 3DS | yes, with the real 3D model of your friend | yes | yes | yes |
 | 7 (3DS) | Sun, Moon, Ultra Sun, Ultra Moon | Coop Link 3DS | yes, with the real 3D model of your friend | yes | yes | yes |
 
 Notes:
 
 - A real 1v1 needs two games of the same family: for example Black with White, Black 2 with White 2, Sun with Moon, Ultra Sun with Ultra Moon. Between different families, the battle is the other player's team played by the game.
 - Games from different generations can share a room, but they only interact with the games they can: trading is between the same generation.
-- Everybody in a room must run the **same launcher version**. Windows builds can arrive a few days after the macOS and Linux ones, so check the version number before you play.
+- Everybody in a room must run the **same launcher version**. The Windows build is published after the macOS and Linux ones and can lag behind for a while, so check the version number before you play.
 - Developed and tested with European (French) dumps of the Game Boy and GBA games. Other languages and regions may not work.
 
 ### Pokemon Mystery Dungeon (early support)
 
-Red and Blue Rescue Team, Explorers of Time / Darkness / Sky, Gates to Infinity and Super Mystery Dungeon: you see your friends in the dungeons, and everyone in the same dungeon gets the same floors. No trading or battling in these games. This part is paused for now: the friend in the village of the two 3DS games has never been seen working.
+Red and Blue Rescue Team, Explorers of Time / Darkness / Sky, Gates to Infinity and Super Mystery Dungeon: you see your friends in the dungeons, and everyone in the same dungeon gets the same floors. No trading or battling in these games. Work in progress, less tested than the classic games: seeing your friend in the village of the two 3DS games does not work yet.
 
 <p align="center"><img src="docs/img/pmd-explorers.png" width="560" alt="Explorers of Sky: host and guest on the same dungeon floor"> <img src="docs/img/pmd-red.png" width="260" alt="Red Rescue Team: the friend's Charmander, labelled J1, in the base"></p>
 
