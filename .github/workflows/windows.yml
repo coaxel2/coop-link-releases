@@ -171,13 +171,21 @@ jobs:
           MSYS2_LOCATION: ${{ steps.msys.outputs.msys2-location }}
         run: |
           export COOP_MSYS_BASH="${MSYS2_LOCATION//\\//}/usr/bin/bash.exe"
-          # package.js refuse de publier si melonDS.exe, azahar.exe ou mGBA.exe ne contient pas la co-op (PMRELAY1).
+          # package.js refuse de publier si Coop Link DS.exe, Coop Link 3DS.exe ou Coop Link GBA.exe ne contient pas la co-op (PMRELAY1).
           if [ "$ESSAI" = true ]; then
             node C:/w/pokemon/dev/launcher/package.js --ci --sans-github
           else
             node C:/w/pokemon/dev/launcher/package.js --ci
             gh release view "v$VERSION" -R "$GITHUB_REPOSITORY" > /dev/null
           fi
+      - name: Garder le paquet d'essai (un jour)
+        if: steps.exists.outputs.yes != '1' && inputs.essai
+        uses: actions/upload-artifact@v4
+        with:
+          name: paquet-essai
+          path: C:/w/Pokemon Coop.zip
+          retention-days: 1
+          compression-level: 0
       - name: Lancer Mac et Linux
         if: steps.exists.outputs.yes != '1' && inputs.mac_linux && !inputs.essai
         run: |
