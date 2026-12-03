@@ -23,13 +23,17 @@ on:
         description: "Lancer ensuite Mac et Linux (mac-linux.yml)"
         type: boolean
         default: false
+      essai:
+        description: "Essai : fabriquer le paquet sans rien publier"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
   actions: write
 
 concurrency:
-  group: windows-${{ inputs.version }}
+  group: windows-${{ inputs.version }}-${{ inputs.essai }}
   cancel-in-progress: false
 
 jobs:
@@ -40,6 +44,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       VERSION: ${{ inputs.version }}
+      ESSAI: ${{ inputs.essai }}
       # Les chemins de travail : un dossier court (C:\w) évite les chemins de plus de 260 caractères d'Azahar.
       COOP_DEV: /c/w/pokemon/dev
       CCACHE_MAXSIZE: 2G
@@ -166,10 +171,15 @@ jobs:
           MSYS2_LOCATION: ${{ steps.msys.outputs.msys2-location }}
         run: |
           export COOP_MSYS_BASH="${MSYS2_LOCATION//\\//}/usr/bin/bash.exe"
-          node C:/w/pokemon/dev/launcher/package.js --ci
-          gh release view "v$VERSION" -R "$GITHUB_REPOSITORY" > /dev/null
+          # package.js refuse de publier si melonDS.exe, azahar.exe ou mGBA.exe ne contient pas la co-op (PMRELAY1).
+          if [ "$ESSAI" = true ]; then
+            node C:/w/pokemon/dev/launcher/package.js --ci --sans-github
+          else
+            node C:/w/pokemon/dev/launcher/package.js --ci
+            gh release view "v$VERSION" -R "$GITHUB_REPOSITORY" > /dev/null
+          fi
       - name: Lancer Mac et Linux
-        if: steps.exists.outputs.yes != '1' && inputs.mac_linux
+        if: steps.exists.outputs.yes != '1' && inputs.mac_linux && !inputs.essai
         run: |
           gh workflow run mac-linux.yml -R "$GITHUB_REPOSITORY" -f "version=$VERSION" \
             -f "pokemon=$(git -C pokemon rev-parse HEAD)" -f "melonds=$(git -C pokemon/dev/melonds-coop rev-parse HEAD)"

@@ -19,12 +19,16 @@ on:
       only:
         description: "mac, linux ou les deux (vide)"
         default: ""
+      essai:
+        description: "Essai : compiler sans rien publier"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
 concurrency:
-  group: build-${{ inputs.version }}-${{ inputs.only }}
+  group: build-${{ inputs.version }}-${{ inputs.only }}-${{ inputs.essai }}
   cancel-in-progress: false
 
 jobs:
@@ -35,6 +39,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       VERSION: ${{ inputs.version }}
+      ESSAI: ${{ inputs.essai }}
     steps:
       - name: Déjà publiée ?
         id: exists
@@ -67,20 +72,52 @@ jobs:
           path: ~/Library/Caches/ccache
           key: ccache-mac-${{ github.run_id }}
           restore-keys: ccache-mac-
+      - name: Clé du cache d'Azahar
+        if: steps.exists.outputs.yes != '1'
+        id: azkey
+        # Empreinte de tout ce qui fabrique Azahar (patch, mod, icônes, marque) et version de Qt ;
+        # « v1 » à changer pour forcer une recompilation (par exemple si les options de cmake changent).
+        run: |
+          QT=$(brew info --json=v2 qtbase | jq -r '.formulae[0].versions.stable')
+          echo "key=azahar-mac-v1-${{ hashFiles('pokemon/dev/azahar-coop-mod/**', 'pokemon/dev/mac/azahar/**', 'pokemon/dev/coop-icons/3ds/**', 'pokemon/dev/coop-icons/brand.sh') }}-qt$QT" >> "$GITHUB_OUTPUT"
+      - name: Azahar déjà compilé ?
+        if: steps.exists.outputs.yes != '1'
+        id: azc
+        uses: actions/cache/restore@v4
+        with:
+          path: az-product
+          key: ${{ steps.azkey.outputs.key }}
       - name: Compilation et publication
         if: steps.exists.outputs.yes != '1'
+        env:
+          COOP_AZAHAR_PRODUCT: ${{ github.workspace }}/az-product
+          CCACHE_BASEDIR: ${{ github.workspace }}
+          CCACHE_NOHASHDIR: "1"
+          CCACHE_COMPRESS: "1"
+          CCACHE_MAXSIZE: 3G
+          CCACHE_SLOPPINESS: include_file_mtime,include_file_ctime,time_macros,pch_defines
         run: |
+          ccache --zero-stats
           cd pokemon/dev
           sed -i '' "s/kVersion = \"[0-9.]*\"/kVersion = \"$VERSION\"/" launcher/app/src/core/MacUpdate.h
           grep -q "kVersion = \"$VERSION\"" launcher/app/src/core/MacUpdate.h
-          gh release view "v$VERSION" -R "$GITHUB_REPOSITORY" --json body -q .body > mac/NOUVEAUTES.txt || echo "Pokémon Co-op $VERSION pour Mac." > mac/NOUVEAUTES.txt
+          # Les notes de la version sont celles du dépôt (Windows tourne en parallèle : v$VERSION peut ne pas exister encore).
+          awk '/^Version précédente/{exit} {print}' launcher/NOUVEAUTES.txt > mac/NOUVEAUTES.txt
+          [ -s mac/NOUVEAUTES.txt ] || echo "Pokémon Co-op $VERSION pour Mac." > mac/NOUVEAUTES.txt
           export CMAKE_C_COMPILER_LAUNCHER=ccache CMAKE_CXX_COMPILER_LAUNCHER=ccache
           # Homebrew ne garde pas Qt 5 et Qt 6 ensemble : mGBA (Qt 5) d'abord, le reste ensuite.
           brew install qt@5
           bash mac/build.sh --mgba-seulement
           brew uninstall --ignore-dependencies qt@5
           brew install qtbase qtmultimedia qtsvg qttools
-          bash mac/build.sh --publier
+          if [ "$ESSAI" = true ]; then bash mac/build.sh; else bash mac/build.sh --publier; fi
+          ccache --show-stats
+      - name: Garder Azahar compilé
+        if: always() && steps.exists.outputs.yes != '1' && steps.azc.outputs.cache-hit != 'true' && hashFiles('az-product/**') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: az-product
+          key: ${{ steps.azkey.outputs.key }}
       - name: Garder le cache, même après un échec
         if: always() && steps.exists.outputs.yes != '1'
         uses: actions/cache/save@v4
@@ -95,6 +132,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       VERSION: ${{ inputs.version }}
+      ESSAI: ${{ inputs.essai }}
     steps:
       - name: Déjà publiée ?
         id: exists
@@ -154,13 +192,39 @@ jobs:
           path: ~/.cache/ccache
           key: ccache-linux-${{ github.run_id }}
           restore-keys: ccache-linux-
+      - name: Azahar déjà compilé ?
+        if: steps.exists.outputs.yes != '1'
+        id: azc
+        uses: actions/cache/restore@v4
+        with:
+          path: az-product
+          # Empreinte de tout ce qui fabrique Azahar ; Qt est fixé (6.8.3) et gcc-12 aussi.
+          # « v1 » à changer pour forcer une recompilation (par exemple si les options de cmake changent).
+          key: azahar-linux-v1-qt6.8.3-${{ hashFiles('pokemon/dev/azahar-coop-mod/**', 'pokemon/dev/mac/azahar/**', 'pokemon/dev/coop-icons/3ds/**', 'pokemon/dev/coop-icons/brand.sh') }}
       - name: Compilation et publication
         if: steps.exists.outputs.yes != '1'
+        env:
+          COOP_AZAHAR_PRODUCT: ${{ github.workspace }}/az-product
+          CCACHE_BASEDIR: ${{ github.workspace }}
+          CCACHE_NOHASHDIR: "1"
+          CCACHE_COMPRESS: "1"
+          CCACHE_MAXSIZE: 3G
+          CCACHE_SLOPPINESS: include_file_mtime,include_file_ctime,time_macros,pch_defines
         run: |
+          ccache --zero-stats
           cd pokemon/dev
           grep -q "kVersion\[\] = \"$VERSION\"" launcher/app/src/core/Update.cpp || { echo "Update.cpp ne porte pas la version $VERSION" >&2; exit 1; }
-          gh release view "v$VERSION" -R "$GITHUB_REPOSITORY" --json body -q .body > linux/NOUVEAUTES.txt || echo "Pokémon Co-op $VERSION pour Linux." > linux/NOUVEAUTES.txt
-          bash linux/build.sh --publier
+          # Les notes de la version sont celles du dépôt (Windows tourne en parallèle : v$VERSION peut ne pas exister encore).
+          awk '/^Version précédente/{exit} {print}' launcher/NOUVEAUTES.txt > linux/NOUVEAUTES.txt
+          [ -s linux/NOUVEAUTES.txt ] || echo "Pokémon Co-op $VERSION pour Linux." > linux/NOUVEAUTES.txt
+          if [ "$ESSAI" = true ]; then bash linux/build.sh; else bash linux/build.sh --publier; fi
+          ccache --show-stats
+      - name: Garder Azahar compilé
+        if: always() && steps.exists.outputs.yes != '1' && steps.azc.outputs.cache-hit != 'true' && hashFiles('az-product/**') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: az-product
+          key: ${{ steps.azc.outputs.cache-primary-key }}
       - name: Garder le cache, même après un échec
         if: always() && steps.exists.outputs.yes != '1'
         uses: actions/cache/save@v4
