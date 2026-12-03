@@ -1,0 +1,175 @@
+# Fabrique et publie la version Windows (tag v<version>), comme le PC d'Axel le fait avec
+# dev/launcher/package.js : même paquet « Pokemon Coop.zip », mêmes sources zippées, mêmes notes.
+# Lancé à la main (onglet Actions, « Run workflow ») ou par dev/ci/lancer.sh du dépôt privé.
+# Les sources viennent des dépôts privés, lues avec des clés de déploiement en lecture seule
+# (les mêmes secrets que mac-linux.yml). Une version déjà publiée n'est jamais refaite.
+# Avec mac_linux à true, Mac et Linux sont lancés (mac-linux.yml) une fois Windows publié :
+# ils reprennent alors les notes de v<version>.
+name: Windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version (celle de Update.cpp, sans le v)"
+        required: true
+      pokemon:
+        description: "Commit ou branche de coaxel2/pokemon-coop-link"
+        default: main
+      melonds:
+        description: "Commit ou branche de coaxel2/melonds-coop"
+        default: noire2-coop
+      mac_linux:
+        description: "Lancer ensuite Mac et Linux (mac-linux.yml)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: windows-${{ inputs.version }}
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    # Un paquet complet à froid (melonDS, Azahar, mGBA, lanceur) est long : ccache accélère les suivants.
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ inputs.version }}
+      # Les chemins de travail : un dossier court (C:\w) évite les chemins de plus de 260 caractères d'Azahar.
+      COOP_DEV: /c/w/pokemon/dev
+      CCACHE_MAXSIZE: 2G
+      CCACHE_COMPRESS: "1"
+      CCACHE_NOHASHDIR: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Déjà publiée ?
+        id: exists
+        run: |
+          if gh release view "v$VERSION" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then echo "yes=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Réglages de git
+        if: steps.exists.outputs.yes != '1'
+        # Pas de conversion des fins de ligne : les scripts et les correctifs doivent rester en LF.
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          # Dossier de ccache (la variable RUNNER_TEMP n'existe pas dans le bloc env du job).
+          echo "CCACHE_DIR=$RUNNER_TEMP\\ccache" >> "$GITHUB_ENV"
+      - name: Sources du lanceur
+        if: steps.exists.outputs.yes != '1'
+        uses: actions/checkout@v4
+        with:
+          repository: coaxel2/pokemon-coop-link
+          ref: ${{ inputs.pokemon }}
+          ssh-key: ${{ secrets.POKEMON_DEPLOY_KEY }}
+          path: pokemon
+      - name: Sources de melonDS
+        if: steps.exists.outputs.yes != '1'
+        uses: actions/checkout@v4
+        with:
+          repository: coaxel2/melonds-coop
+          ref: ${{ inputs.melonds }}
+          ssh-key: ${{ secrets.MELONDS_DEPLOY_KEY }}
+          path: pokemon/dev/melonds-coop
+          # Tout l'historique : package.js en tire le correctif complet depuis le commit de départ du fork.
+          fetch-depth: 0
+      - name: Contrôles et dossier de travail court
+        if: steps.exists.outputs.yes != '1'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Junction -Path 'C:\w' -Target $env:GITHUB_WORKSPACE | Out-Null
+          $up = Get-Content 'C:\w\pokemon\dev\launcher\app\src\core\Update.cpp' -Raw
+          if ($up -notmatch ('kVersion\[\] = "' + [regex]::Escape($env:VERSION) + '"')) {
+            throw "Update.cpp ne porte pas la version $env:VERSION"
+          }
+          git -C 'C:\w\pokemon\dev\melonds-coop' cat-file -e '5bc0f7d67f^{commit}'
+          if ($LASTEXITCODE -ne 0) { throw "le commit de départ du fork melonDS (5bc0f7d67f) manque dans l'historique" }
+          if (-not (Test-Path 'C:\w\pokemon\dev\launcher\rando\CoopRando.jar')) { throw 'CoopRando.jar manque dans le dépôt' }
+          if (-not (Test-Path 'C:\w\pokemon\dev\launcher\NOUVEAUTES.txt')) { throw 'NOUVEAUTES.txt manque : les notes de la version seraient vides' }
+      - name: MSYS2 (UCRT64)
+        if: steps.exists.outputs.yes != '1'
+        id: msys
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          release: false
+          update: true
+          install: >-
+            git patch perl unzip curl
+            mingw-w64-ucrt-x86_64-toolchain
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-pkgconf
+            mingw-w64-ucrt-x86_64-ccache
+            mingw-w64-ucrt-x86_64-SDL2
+            mingw-w64-ucrt-x86_64-libarchive
+            mingw-w64-ucrt-x86_64-enet
+            mingw-w64-ucrt-x86_64-zstd
+            mingw-w64-ucrt-x86_64-faad2
+            mingw-w64-ucrt-x86_64-qt6-base
+            mingw-w64-ucrt-x86_64-qt6-svg
+            mingw-w64-ucrt-x86_64-qt6-multimedia
+            mingw-w64-ucrt-x86_64-qt6-multimedia-wmf
+            mingw-w64-ucrt-x86_64-qt6-tools
+            mingw-w64-ucrt-x86_64-qt6-translations
+            mingw-w64-ucrt-x86_64-spirv-tools
+            mingw-w64-ucrt-x86_64-qt5-base
+            mingw-w64-ucrt-x86_64-qt5-multimedia
+            mingw-w64-ucrt-x86_64-qt5-tools
+            mingw-w64-ucrt-x86_64-libzip
+            mingw-w64-ucrt-x86_64-lua
+            mingw-w64-ucrt-x86_64-libepoxy
+            mingw-w64-ucrt-x86_64-libpng
+      - name: Outils (Java réduit, randomiseur, xdelta3)
+        if: steps.exists.outputs.yes != '1'
+        shell: msys2 {0}
+        run: bash "$COOP_DEV/ci/windows-prepare.sh"
+      - name: Cache de compilation
+        if: steps.exists.outputs.yes != '1'
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}\ccache
+          key: ccache-windows-${{ github.run_id }}
+          restore-keys: ccache-windows-
+      - name: Compilation (lanceur, melonDS, Azahar, mGBA)
+        if: steps.exists.outputs.yes != '1'
+        shell: msys2 {0}
+        # Une étape plus courte que le job : si la limite approche, le cache est quand même gardé.
+        timeout-minutes: 320
+        env:
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
+        run: |
+          ccache --zero-stats
+          bash "$COOP_DEV/ci/windows-build.sh"
+          ccache --show-stats
+      - name: Garder le cache, même après un échec
+        if: always() && steps.exists.outputs.yes != '1'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}\ccache
+          key: ccache-windows-${{ github.run_id }}
+      - name: Paquet et publication
+        if: steps.exists.outputs.yes != '1'
+        env:
+          COOP_POKEMON: C:/w/pokemon
+          COOP_ZIP: C:/w/Pokemon Coop.zip
+          COOP_TAR: C:/Windows/System32/tar.exe
+          COOP_RELEASES: ${{ github.repository }}
+          MSYS2_LOCATION: ${{ steps.msys.outputs.msys2-location }}
+        run: |
+          export COOP_MSYS_BASH="${MSYS2_LOCATION//\\//}/usr/bin/bash.exe"
+          node C:/w/pokemon/dev/launcher/package.js --ci
+          gh release view "v$VERSION" -R "$GITHUB_REPOSITORY" > /dev/null
+      - name: Lancer Mac et Linux
+        if: steps.exists.outputs.yes != '1' && inputs.mac_linux
+        run: |
+          gh workflow run mac-linux.yml -R "$GITHUB_REPOSITORY" -f "version=$VERSION" \
+            -f "pokemon=$(git -C pokemon rev-parse HEAD)" -f "melonds=$(git -C pokemon/dev/melonds-coop rev-parse HEAD)"
